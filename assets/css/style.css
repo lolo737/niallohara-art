@@ -153,7 +153,10 @@ nav.main{align-items:center}
 /* hero */
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:2}
-.hero [data-rose]{position:absolute;right:-3%;top:5%;width:min(48vw,580px);color:var(--ink);opacity:.34;z-index:1;pointer-events:none}
+.hero [data-rose]{position:absolute;right:0;top:4%;width:min(40vw,460px);opacity:.5;z-index:1;pointer-events:none}
+.hero [data-rose] .rose{display:block;width:100%;height:auto;filter:blur(.5px)}
+[data-theme="dark"] .hero [data-rose]{opacity:.55}
+[data-theme="dark"] .hero [data-rose] .rose{filter:invert(1) hue-rotate(180deg) blur(.5px)}
 .rose{width:100%;height:auto;will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero h1 .ln{display:block;overflow:hidden}

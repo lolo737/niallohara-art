@@ -65,7 +65,7 @@
     var h = document.documentElement.scrollHeight - innerHeight, y = scrollY;
     bar.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
     up.classList.toggle("on", y > 700);
-    if (rose && !reduce) rose.style.transform = "translateY(" + (y * 0.18) + "px) rotate(" + (y * 0.05) + "deg)";
+    if (rose && !reduce) rose.style.transform = "translateY(" + (y * 0.12) + "px)";
   }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
@@ -239,74 +239,9 @@
   var tl = document.querySelector("[data-timeline]");
   if (tl) tl.innerHTML = W.timeline.map(function (t) { return '<li class="rv"><span class="y">' + esc(t.y) + "</span><span>" + esc(t.t) + "</span></li>"; }).join("");
 
-  /* ---------- compass rose (hero): hand-inked, faded, filled with old map ---------- */
+  /* ---------- compass (hero): the artist's own compass drawing ---------- */
   var rs = document.querySelector("[data-rose]");
-  if (rs) {
-    var seed = 11;
-    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    function j(n) { return (rnd() - .5) * n; }
-    function P(x, y) { return x.toFixed(1) + " " + y.toFixed(1); }
-    function pol(r, deg) { var a = deg * Math.PI / 180; return [Math.sin(a) * r, -Math.cos(a) * r]; }
-    function wcircle(r, sw, op, dash) {
-      var n = 56, st = rnd() * 6.28, d = "", ph = rnd() * 6.28, amp = r * .01;
-      for (var i = 0; i <= n + 2; i++) {
-        var t = st + i / n * 6.2832, rr = r + Math.sin(t * 3 + ph) * amp + j(r * .005);
-        d += (i ? "L" : "M") + P(Math.cos(t) * rr, Math.sin(t) * rr);
-      }
-      return '<path d="' + d + '" stroke-width="' + sw + '" opacity="' + op + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + ' stroke-linejoin="round"/>';
-    }
-    function poly(pts, fill, sw, op, extra) {
-      var d = pts.map(function (p, i) { return (i ? "L" : "M") + P(p[0] + j(1.6), p[1] + j(1.6)); }).join("") + "Z";
-      return '<path d="' + d + '" stroke-width="' + sw + '" opacity="' + op + '"' + (fill ? ' fill="' + fill + '"' : "") + (extra || "") + ' stroke-linejoin="round"/>';
-    }
-    var MAP = "url(#mapfill)", g = '<svg class="rose" viewBox="-230 -240 460 480" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">' +
-      '<defs><pattern id="mapfill" patternUnits="userSpaceOnUse" x="-230" y="-240" width="460" height="460"><image href="images/maps/south-coast-metal-ships.jpg" x="-120" y="-30" width="760" height="537" preserveAspectRatio="xMidYMid slice" opacity=".9"/></pattern>' +
-      '<filter id="inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/><feGaussianBlur stdDeviation=".6"/></filter>' +
-      '<filter id="fade"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.4" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>' +
-      '<g filter="url(#fade)"><g filter="url(#inkf)">';
-    // rings
-    g += wcircle(150, 2.2, .9) + wcircle(145, .9, .7) + wcircle(130, 1, .7) + wcircle(112, 1.2, .8) + wcircle(94, 1, .6, "3 3");
-    // teeth between the rings
-    for (var t = 0; t < 360; t += 7.5) {
-      var p1 = pol(112, t - 2.2), p2 = pol(112, t + 2.2), p3 = pol(129, t);
-      g += poly([p1, p2, p3], t % 15 ? "none" : "currentColor", .6, .65, t % 15 ? "" : ' fill-opacity=".3"');
-    }
-    // dots outside the ring
-    for (var dd = 0; dd < 360; dd += 15) {
-      if (dd % 45 === 0) continue;
-      var q = pol(172, dd);
-      g += '<circle cx="' + (q[0] + j(1.5)).toFixed(1) + '" cy="' + (q[1] + j(1.5)).toFixed(1) + '" r="' + (2.6 + rnd()).toFixed(1) + '" fill="currentColor" stroke="none" opacity=".75"/>';
-    }
-    // diagonal rays, drawn as thin spikes
-    [45, 135, 225, 315].forEach(function (a2) {
-      var i0 = pol(152, a2), i1 = pol(212, a2), l = pol(5, a2 + 90), r2 = pol(5, a2 - 90);
-      g += poly([[i0[0] + l[0], i0[1] + l[1]], i1, [i0[0] + r2[0], i0[1] + r2[1]]], MAP, .8, .8);
-    });
-    // minor 8-point star inside the rings
-    [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].forEach(function (a3) {
-      var tp = pol(100, a3), l2 = pol(10, a3 + 90), r3 = pol(10, a3 - 90);
-      g += poly([[l2[0], l2[1]], tp, [r3[0], r3[1]]], MAP, .7, .6);
-    });
-    [45, 135, 225, 315].forEach(function (a4) {
-      var tp = pol(118, a4), l3 = pol(16, a4 + 90), r4 = pol(16, a4 - 90);
-      g += poly([l3, tp, r4], MAP, 1, .8);
-    });
-    // main star, each point split in two halves (one lit, one shaded)
-    [0, 90, 180, 270].forEach(function (a5) {
-      var tp = pol(196, a5), L = pol(22, a5 - 90 + 0), R = pol(22, a5 + 90), m = pol(34, a5 + 45);
-      var c = pol(24, a5 - 45), c2 = pol(24, a5 + 45);
-      g += poly([tp, c, [0, 0]], MAP, 1.1, .9);
-      g += poly([tp, c2, [0, 0]], "currentColor", .8, .8, ' fill-opacity=".22"');
-    });
-    // centre
-    g += '<circle r="30" fill="#f2eee3" stroke-width="1.6" opacity=".9"/>' + wcircle(24, 1.2, .8) + wcircle(30, 1.6, .85);
-    // N and S in script
-    g += '<text x="0" y="-206" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-style="italic" font-size="52" fill="currentColor" stroke="none" opacity=".85">N</text>';
-    g += '<text x="0" y="228" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-style="italic" font-size="44" fill="currentColor" stroke="none" opacity=".8">S</text>';
-    g += '<path d="M' + P(0, -196) + " L" + P(5, -150) + " L" + P(-5, -150) + 'Z" fill="#cf3f2e" fill-opacity=".8" stroke="none"/>';
-    g += '</g></g></svg>';
-    rs.innerHTML = g; rose = rs.querySelector(".rose");
-  }
+  if (rs) { rs.innerHTML = '<img class="rose" src="images/compass.png" alt="" aria-hidden="true">'; rose = rs.querySelector(".rose"); }
 
   /* ---------- links / bits ---------- */
   document.querySelectorAll("[data-cv]").forEach(function (a) { a.href = S.cv || "cv.html"; a.hidden = false; });
