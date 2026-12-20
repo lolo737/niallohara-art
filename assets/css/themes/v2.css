@@ -1,8 +1,10 @@
+@font-face{font-family:"IM Fell DW Pica";src:url(../../fonts/IMFePIrm28P.ttf);font-style:normal;font-display:swap}
+@font-face{font-family:"IM Fell DW Pica";src:url(../../fonts/IMFePIit28P.ttf);font-style:italic;font-display:swap}
 /* V2 – pirate. Parchment, old-ink brown, wax red, and the IM Fell fonts used for the charts. */
 html[data-version="v2"]{
   --paper:#e9dbb8;--paper-2:#dccb9d;--ink:#2a1a0e;--ink-soft:#5b4630;--line:#b39b68;
   --red:#8c1c13;--sea:#1d3b4a;
-  --serif:"IM Fell English","Iowan Old Style",Palatino,Georgia,serif;
+  --serif:"IM Fell DW Pica","IM Fell English","Iowan Old Style",Palatino,Georgia,serif;
   --sans:"IM Fell English SC","IM Fell English",Palatino,Georgia,serif;
   --head:"IM Fell French Canon","IM Fell English",Palatino,Georgia,serif;
   --now-link:#f0c9a0;--btn-solid-ink:#f6ecd3}

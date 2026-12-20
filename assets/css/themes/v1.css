@@ -1,9 +1,10 @@
+@font-face{font-family:"Anton";src:url(../../fonts/Anton-Regular.ttf);font-display:swap}
 /* V1 – neon cyberpunk. Same look as the Eriu security blog: near-black, cyan and amber, glitchy RGB-split headlines. */
 html[data-version="v1"]{
   --paper:#06070d;--paper-2:#0d1120;--ink:#e6f1ff;--ink-soft:#8fa3c2;--line:#1b2744;
   --red:#ff2bd6;--cyan:#00e5ff;--amber:#ffb000;--sea:#00e5ff;
-  --serif:"Share Tech Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --sans:"Share Tech Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --serif:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
   --head:"Anton",Impact,"Arial Narrow Bold","Haettenschweiler",sans-serif;
   --now-link:var(--cyan);--btn-solid-ink:#06070d;color-scheme:dark}
 html[data-version="v1"] body{
