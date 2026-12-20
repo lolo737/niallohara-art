@@ -76,3 +76,8 @@ html[data-version="v3"] .hero-img,html[data-version="v4"] .hero-img{outline:3px 
 html[data-version="v3"] .hero-img img,html[data-version="v4"] .hero-img img{outline:0;border-radius:4px}
 html[data-version="v3"] .map-banner,html[data-version="v4"] .map-banner{outline:3px double var(--ink);outline-offset:4px;border-radius:4px}
 html[data-version="v3"] .map-banner img,html[data-version="v4"] .map-banner img{border-radius:4px}
+
+/* V3 header: "Niall O'Hara" set in Antique Olive Bold, as outlined artwork (no font file is published) */
+html[data-version="v3"] .brand{display:block;width:9.6rem;height:1.62rem;font-size:0;color:transparent;overflow:hidden;white-space:nowrap;
+  background:var(--red);-webkit-mask:url(../../img/wordmark-antique-olive.svg) left center/contain no-repeat;mask:url(../../img/wordmark-antique-olive.svg) left center/contain no-repeat}
+html[data-version="v3"] .brand span{font-size:0}
