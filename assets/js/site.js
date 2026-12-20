@@ -146,6 +146,11 @@
     var tx2 = el("div", "txt", '<span class="num">' + pad(i + 1) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
       esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + warnTag(it) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : ""));
     var rb = readerBtn(it); if (rb) tx2.appendChild(rb);
+    if (it.buy) {
+      tx2.appendChild(el("div", "buy", '<p class="price"><b>' + esc(it.price || "") + '</b><span>A2 print, 420 \u00d7 594 mm, unframed</span></p>' +
+        '<a class="btn solid" href="' + esc(it.buy) + '" rel="noopener" target="_blank">Buy this print \u2192</a>' +
+        '<p class="fine">Secure payment by Stripe. Delivery in Ireland only.</p>'));
+    }
     r.appendChild(tx2);
     return r;
   }
