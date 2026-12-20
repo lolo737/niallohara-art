@@ -1,14 +1,22 @@
 @font-face{font-family:"Bangers";src:url(../../fonts/bangers-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Comic Neue";src:url(../../fonts/comic-neue-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Comic Neue";src:url(../../fonts/comic-neue-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Comic Neue";src:url(../../fonts/comic-neue-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+/* Komika family (Apostrophic Laboratories, freeware, used unmodified; licence in assets/fonts/komika). */
+@font-face{font-family:"Komika Hand";src:url(../../fonts/komika/KOMIKAH_.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Komika Hand";src:url(../../fonts/komika/KOMIKAHB.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Komika Hand";src:url(../../fonts/komika/KOMIKHI_.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Komika Hand";src:url(../../fonts/komika/KOMIKHBI.ttf) format("truetype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Komika Slim";src:url(../../fonts/komika/KOMIKASL.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Komika Slim";src:url(../../fonts/komika/KOMIKSLI.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Komika Slick";src:url(../../fonts/komika/KOMIKASK.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Komika Slick";src:url(../../fonts/komika/KOMIKSKI.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Komika Jam";src:url(../../fonts/komika/KOMIKJ__.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Komika Jam";src:url(../../fonts/komika/KOMIKJI_.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
 /* V5 – the studio look with a comic-book font: Bangers headlines, Comic Neue text, thick outlines and halftone dots. */
 html[data-version="v5"]{
   --paper:#fff8e7;--paper-2:#ffecb8;--ink:#14110f;--ink-soft:#4a4038;--line:#14110f;
   --red:#e63a2e;--sea:#1f5fa8;--btn-solid-ink:#fff;
-  --head:"Bangers","Comic Neue",Impact,sans-serif;
-  --serif:"Comic Neue","Comic Sans MS",system-ui,sans-serif;--sans:"Comic Neue","Comic Sans MS",system-ui,sans-serif}
-html[data-version="v5"] body{font-size:1.18rem;font-weight:400;background:radial-gradient(circle,rgba(20,17,15,.09) 1.2px,transparent 1.6px) 0 0/14px 14px,var(--paper)}
+  --head:"Bangers","Komika Hand",Impact,sans-serif;
+  --serif:"Komika Slim","Komika Hand",system-ui,sans-serif;--sans:"Komika Hand","Komika Slim",system-ui,sans-serif}
+html[data-version="v5"] body{font-size:1.05rem;line-height:1.7;font-weight:400;background:radial-gradient(circle,rgba(20,17,15,.09) 1.2px,transparent 1.6px) 0 0/14px 14px,var(--paper)}
 html[data-version="v5"] h1,html[data-version="v5"] h2,html[data-version="v5"] h3,html[data-version="v5"] .brand{font-family:var(--head);font-weight:400;letter-spacing:.03em;text-transform:uppercase}
 html[data-version="v5"] .hero h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.98;text-shadow:3px 3px 0 var(--red)}
 html[data-version="v5"] h2{font-size:clamp(2rem,4vw,3rem);text-shadow:2px 2px 0 rgba(230,58,46,.85)}
@@ -32,3 +40,14 @@ html[data-version="v5"] .hero [data-rose]{opacity:.8}
 html[data-version="v5"] .hero [data-rose] .rose{filter:contrast(1.4) saturate(1.2)}
 html[data-version="v5"] .teach-tiles .tph{border:3px dashed var(--ink);border-radius:6px;background:var(--paper-2)}
 html[data-version="v5"] .hero h1 .ink{color:var(--red);text-shadow:3px 3px 0 var(--ink);background-image:none}
+
+/* Komika is all capitals, so keep body text light (Slim) and use Hand for labels, buttons and bold */
+html[data-version="v5"] strong,html[data-version="v5"] b,html[data-version="v5"] th{font-family:"Komika Hand",sans-serif;font-weight:700}
+html[data-version="v5"] em,html[data-version="v5"] i{font-style:italic}
+html[data-version="v5"] .eyebrow,html[data-version="v5"] .kicker,html[data-version="v5"] nav.main,html[data-version="v5"] .btn,html[data-version="v5"] form.mail label{font-family:"Komika Hand",sans-serif;font-weight:400}
+html[data-version="v5"] .eyebrow,html[data-version="v5"] .kicker{font-family:"Komika Jam","Komika Hand",sans-serif;letter-spacing:.1em}
+html[data-version="v5"] .btn{font-weight:700;font-family:"Komika Hand",sans-serif}
+html[data-version="v5"] .hero .lead,html[data-version="v5"] .intro{font-family:"Komika Slim",sans-serif;font-size:1.15rem}
+html[data-version="v5"] .tile .t{font-family:"Komika Hand",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+html[data-version="v5"] .tile .m,html[data-version="v5"] .cv-row .when{font-family:"Komika Hand",sans-serif}
+html[data-version="v5"] input,html[data-version="v5"] select,html[data-version="v5"] textarea{font-family:"Komika Slim",sans-serif;font-size:1.05rem}
