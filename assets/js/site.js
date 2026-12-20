@@ -52,7 +52,7 @@
       '<div class="wrap cta"><div><p class="kicker">Follow the work</p><p class="big">New drawings most days on Instagram.</p></div>' +
       '<a class="btn solid" href="' + S.instagram + '" rel="noopener">@fstoptours \u2192</a></div>' +
       '<div class="wrap foot"><span>\u00a9 ' + new Date().getFullYear() + " " + esc(S.name) + ". All work is mine. Please ask before using it.</span>" +
-      '<span><a href="cv.html">CV</a> \u00b7 <a href="' + S.instagram + '" rel="noopener">Instagram</a> \u00b7 <a href="' + S.imdb + '" rel="noopener">IMDb</a> \u00b7 <a href="mailto:' + S.email + '">Email</a> \u00b7 v' + esc(S.version) + "</span></div>";
+      '<span><a href="cv.html">CV</a> \u00b7 <a href="' + S.instagram + '" rel="noopener">Instagram</a> \u00b7 <a href="' + S.imdb + '" rel="noopener">IMDb</a> \u00b7 <a href="mailto:' + S.email + '">Email</a> \u00b7 <a href="https://lolo737.github.io/">All my projects</a> \u00b7 v' + esc(S.version) + "</span></div>";
   }
 
   /* progress bar + back to top */
