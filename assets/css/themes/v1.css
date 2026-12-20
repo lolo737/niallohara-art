@@ -1,0 +1,60 @@
+/* V1 – neon cyberpunk. Same look as the Eriu security blog: near-black, cyan and amber, glitchy RGB-split headlines. */
+html[data-version="v1"]{
+  --paper:#06070d;--paper-2:#0d1120;--ink:#e6f1ff;--ink-soft:#8fa3c2;--line:#1b2744;
+  --red:#ff2bd6;--cyan:#00e5ff;--amber:#ffb000;--sea:#00e5ff;
+  --serif:"Share Tech Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Share Tech Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --head:"Anton",Impact,"Arial Narrow Bold","Haettenschweiler",sans-serif;
+  --now-link:var(--cyan);--btn-solid-ink:#06070d;color-scheme:dark}
+html[data-version="v1"] body{
+  background:
+    linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px) 0 0/42px 42px,
+    linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px) 0 0/42px 42px,
+    radial-gradient(1200px 600px at 80% -10%,rgba(255,43,214,.13),transparent 60%),
+    radial-gradient(900px 500px at 0% 20%,rgba(0,229,255,.10),transparent 60%),
+    var(--paper);
+  font-size:1.02rem;letter-spacing:.01em}
+html[data-version="v1"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.35}
+html[data-version="v1"] a{color:var(--cyan)}
+html[data-version="v1"] a:hover{color:var(--amber)}
+html[data-version="v1"] #themeBtn{display:none}
+
+/* headings: Anton, uppercase, RGB-split glitch */
+html[data-version="v1"] h1,html[data-version="v1"] h2,html[data-version="v1"] .brand{font-family:var(--head);font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+html[data-version="v1"] h1{text-shadow:2px 0 var(--red),-2px 0 var(--cyan);animation:v1glitch 5s infinite steps(1)}
+html[data-version="v1"] .hero h1{line-height:1.0}
+html[data-version="v1"] h2{color:var(--cyan);text-shadow:0 0 14px rgba(0,229,255,.45)}
+html[data-version="v1"] h3{color:var(--amber)}
+@keyframes v1glitch{
+  0%,92%,100%{text-shadow:2px 0 var(--red),-2px 0 var(--cyan);transform:none}
+  93%{text-shadow:-5px 0 var(--red),5px 0 var(--cyan);transform:translateX(2px) skewX(-2deg)}
+  95%{text-shadow:6px 0 var(--red),-6px 0 var(--cyan);transform:translateX(-3px)}
+  97%{text-shadow:-2px 0 var(--red),3px 0 var(--cyan);transform:translateX(1px) skewX(2deg)}}
+html[data-version="v1"] .eyebrow,html[data-version="v1"] .kicker{color:var(--amber);letter-spacing:.28em}
+html[data-version="v1"] .hero p.lead,html[data-version="v1"] .intro{color:var(--ink-soft)}
+
+/* header, nav */
+html[data-version="v1"] header.site{background:rgba(6,7,13,.82);border-bottom:1px solid var(--cyan);box-shadow:0 0 22px rgba(0,229,255,.18)}
+html[data-version="v1"] .brand{color:var(--ink);text-shadow:0 0 12px rgba(0,229,255,.6)}
+html[data-version="v1"] .brand span{color:var(--red)}
+html[data-version="v1"] nav.main a{color:var(--ink-soft)}
+html[data-version="v1"] nav.main a:hover,html[data-version="v1"] nav.main a[aria-current="page"]{color:var(--cyan);border-bottom-color:var(--red);text-shadow:0 0 10px rgba(0,229,255,.7)}
+
+/* buttons */
+html[data-version="v1"] .btn{border:1px solid var(--cyan);color:var(--cyan);background:transparent;box-shadow:0 0 12px rgba(0,229,255,.25),inset 0 0 12px rgba(0,229,255,.08);border-radius:0}
+html[data-version="v1"] .btn:hover{background:var(--cyan);color:#06070d;box-shadow:0 0 22px rgba(0,229,255,.7)}
+html[data-version="v1"] .btn.solid,html[data-version="v1"] .tile.compact .btn.sm.red{background:var(--red);border-color:var(--red);color:#06070d;box-shadow:0 0 16px rgba(255,43,214,.55)}
+html[data-version="v1"] .btn.solid:hover,html[data-version="v1"] .tile.compact .btn.sm.red:hover{background:var(--amber);border-color:var(--amber);box-shadow:0 0 22px rgba(255,176,0,.7)}
+
+/* pictures */
+html[data-version="v1"] .frame,html[data-version="v1"] .chart-tiles .ct,html[data-version="v1"] .hero-img img{box-shadow:0 0 0 1px rgba(0,229,255,.45),0 0 22px rgba(0,229,255,.22)}
+html[data-version="v1"] .frame:hover{box-shadow:0 0 0 1px var(--red),0 0 26px rgba(255,43,214,.45)}
+html[data-version="v1"] .tile .t{color:var(--ink)}
+html[data-version="v1"] .tag{border-color:var(--amber);color:var(--amber)}
+html[data-version="v1"] section.block{border-top:1px solid var(--line)}
+html[data-version="v1"] .now{background:var(--paper-2);border:1px solid var(--amber);box-shadow:0 0 24px rgba(255,176,0,.15)}
+html[data-version="v1"] footer.site{border-top:1px solid var(--cyan);color:var(--ink-soft)}
+html[data-version="v1"] form.mail select,html[data-version="v1"] form.mail textarea{background:var(--paper-2);color:var(--ink);border-color:var(--cyan)}
+html[data-version="v1"] .teach-tiles .tph{border-color:var(--cyan);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(0,229,255,.06) 9px 10px)}
+@media (prefers-reduced-motion:reduce){html[data-version="v1"] h1{animation:none}}

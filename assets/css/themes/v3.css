@@ -1,0 +1,43 @@
+/* V3 – conservative animation-studio look. Clean white, deep navy, one warm accent, gentle motion. */
+html[data-version="v3"]{
+  --paper:#ffffff;--paper-2:#f2f4f8;--ink:#14213d;--ink-soft:#5a6478;--line:#e3e7ee;
+  --red:#ee6c3a;--sea:#2b4a72;
+  --serif:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --now-link:#ffb59a;--btn-solid-ink:#fff}
+html[data-version="v3"] body{font-size:1.05rem;line-height:1.65;background:var(--paper)}
+html[data-version="v3"] #themeBtn{display:none}
+html[data-version="v3"] a{color:var(--red);text-decoration-thickness:1px}
+html[data-version="v3"] a:hover{color:var(--ink)}
+
+html[data-version="v3"] h1,html[data-version="v3"] h2,html[data-version="v3"] h3,html[data-version="v3"] .brand{font-weight:800;letter-spacing:-.025em}
+html[data-version="v3"] .hero{padding:6rem 0 4rem}
+html[data-version="v3"] .hero h1{font-size:clamp(2.8rem,7.4vw,5.6rem);line-height:1;letter-spacing:-.04em}
+html[data-version="v3"] .hero h1 .ink{color:var(--red)}
+html[data-version="v3"] h2{letter-spacing:-.03em}
+html[data-version="v3"] .eyebrow,html[data-version="v3"] .kicker{color:var(--red);font-weight:700;letter-spacing:.18em}
+html[data-version="v3"] .hero p.lead{color:var(--ink-soft)}
+
+html[data-version="v3"] header.site{background:rgba(255,255,255,.88);border-bottom:1px solid var(--line)}
+html[data-version="v3"] .brand{font-size:1.2rem}
+html[data-version="v3"] nav.main{letter-spacing:.08em;font-weight:600}
+html[data-version="v3"] nav.main a{color:var(--ink-soft)}
+html[data-version="v3"] nav.main a:hover,html[data-version="v3"] nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--red)}
+
+html[data-version="v3"] .btn{border:2px solid var(--ink);color:var(--ink);border-radius:999px;font-weight:700;letter-spacing:.08em;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+html[data-version="v3"] .btn:hover{background:var(--ink);color:#fff;transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(20,33,61,.55)}
+html[data-version="v3"] .btn.solid,html[data-version="v3"] .tile.compact .btn.sm.red{background:var(--red);border-color:var(--red);color:#fff}
+html[data-version="v3"] .btn.solid:hover,html[data-version="v3"] .tile.compact .btn.sm.red:hover{background:var(--ink);border-color:var(--ink)}
+
+html[data-version="v3"] .frame,html[data-version="v3"] .chart-tiles .ct,html[data-version="v3"] .hero-img img{border-radius:14px;box-shadow:0 12px 30px -14px rgba(20,33,61,.35)}
+html[data-version="v3"] .tile{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html[data-version="v3"] .tile:hover{transform:translateY(-5px)}
+html[data-version="v3"] .tile .t{font-weight:700}
+html[data-version="v3"] .tag{border-radius:999px}
+html[data-version="v3"] section.block{border-top:1px solid var(--line)}
+html[data-version="v3"] .now{background:var(--ink);border-radius:18px}
+html[data-version="v3"] footer.site{border-top:1px solid var(--line)}
+html[data-version="v3"] form.mail select,html[data-version="v3"] form.mail textarea{border-radius:10px;border-color:var(--line);background:var(--paper-2)}
+html[data-version="v3"] .teach-tiles .tph{border-radius:14px;border-color:var(--line);background:var(--paper-2)}
+html[data-version="v3"] .hero [data-rose]{opacity:.9}
+html[data-version="v3"] .hero [data-rose] .rose{filter:contrast(2.2) brightness(.55) saturate(1.3)}

@@ -20,6 +20,19 @@
   ];
   var here = location.pathname.split("/").pop() || "index.html";
 
+  /* V1 / V2 / V3 copies live in subfolders and use <base href="../">; keep page links inside that version */
+  var VER = (location.pathname.match(/\/(V[1-3])\//) || [])[1] || "";
+  function vfix() {
+    if (!VER) return;
+    var as = document.querySelectorAll("a[href]");
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute("href");
+      if (!h || /^(https?:|mailto:|tel:|#|\/|V[1-3]\/|files\/)/.test(h)) continue;
+      if (/\.html/.test(h)) as[i].setAttribute("href", VER + "/" + h);
+    }
+  }
+  if (VER) { new MutationObserver(vfix).observe(document.documentElement, { childList: true, subtree: true }); document.addEventListener("DOMContentLoaded", vfix); window.addEventListener("load", vfix); }
+
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }

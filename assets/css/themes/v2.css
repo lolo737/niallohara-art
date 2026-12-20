@@ -1,0 +1,49 @@
+/* V2 – pirate. Parchment, old-ink brown, wax red, and the IM Fell fonts used for the charts. */
+html[data-version="v2"]{
+  --paper:#e9dbb8;--paper-2:#dccb9d;--ink:#2a1a0e;--ink-soft:#5b4630;--line:#b39b68;
+  --red:#8c1c13;--sea:#1d3b4a;
+  --serif:"IM Fell English","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"IM Fell English SC","IM Fell English",Palatino,Georgia,serif;
+  --head:"IM Fell French Canon","IM Fell English",Palatino,Georgia,serif;
+  --now-link:#f0c9a0;--btn-solid-ink:#f6ecd3}
+html[data-version="v2"] body{
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(255,246,219,.55),transparent 62%),
+    radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(92,58,22,.30) 100%),
+    var(--paper);
+  background-attachment:fixed;font-size:1.2rem;line-height:1.6}
+html[data-version="v2"] #themeBtn{display:none}
+html[data-version="v2"] a{color:var(--red)}
+html[data-version="v2"] a:hover{color:var(--ink)}
+
+html[data-version="v2"] h1,html[data-version="v2"] h2,html[data-version="v2"] h3,html[data-version="v2"] .brand{font-family:var(--head);font-weight:400}
+html[data-version="v2"] h1{font-style:italic;letter-spacing:0}
+html[data-version="v2"] .hero h1{line-height:1.05}
+html[data-version="v2"] h2{font-style:italic;border-bottom:3px double var(--ink);padding-bottom:.35rem;display:inline-block}
+html[data-version="v2"] .eyebrow,html[data-version="v2"] .kicker{font-family:var(--sans);letter-spacing:.24em;color:var(--red)}
+html[data-version="v2"] .hero p.lead{color:var(--ink-soft);font-style:italic}
+html[data-version="v2"] .hero p.lead::first-letter{font-family:var(--head);font-size:3.1em;float:left;line-height:.8;padding:.08em .1em 0 0;color:var(--red)}
+
+html[data-version="v2"] header.site{background:rgba(233,219,184,.94);border-bottom:4px double var(--ink)}
+html[data-version="v2"] .brand{font-style:italic;color:var(--ink)}
+html[data-version="v2"] .brand span{color:var(--red)}
+html[data-version="v2"] nav.main{letter-spacing:.2em;font-size:.82rem}
+html[data-version="v2"] nav.main a{color:var(--ink-soft)}
+html[data-version="v2"] nav.main a:hover,html[data-version="v2"] nav.main a[aria-current="page"]{color:var(--red);border-bottom-color:var(--ink)}
+
+html[data-version="v2"] .btn{border:2px solid var(--ink);color:var(--ink);border-radius:2px;letter-spacing:.18em;box-shadow:3px 3px 0 var(--ink)}
+html[data-version="v2"] .btn:hover{background:var(--ink);color:var(--paper);box-shadow:1px 1px 0 var(--ink);transform:translate(2px,2px)}
+html[data-version="v2"] .btn.solid,html[data-version="v2"] .tile.compact .btn.sm.red{background:var(--red);border-color:var(--ink);color:#f6ecd3}
+html[data-version="v2"] .btn.solid:hover,html[data-version="v2"] .tile.compact .btn.sm.red:hover{background:var(--ink);color:#f6ecd3}
+
+html[data-version="v2"] .frame,html[data-version="v2"] .chart-tiles .ct,html[data-version="v2"] .hero-img img{outline:3px double var(--ink);outline-offset:4px;box-shadow:0 14px 22px -14px rgba(60,35,10,.65)}
+html[data-version="v2"] .tile .t{font-family:var(--head);font-weight:400;font-size:1.15rem}
+html[data-version="v2"] .tile .m{letter-spacing:.06em}
+html[data-version="v2"] .tag{border-color:var(--red);color:var(--red);font-family:var(--sans)}
+html[data-version="v2"] section.block{border-top:4px double var(--ink)}
+html[data-version="v2"] .now{background:#2a1a0e;color:#e9dbb8;border:3px double #c9a24f}
+html[data-version="v2"] .now h3{color:#f6e3b0}
+html[data-version="v2"] footer.site{border-top:4px double var(--ink)}
+html[data-version="v2"] form.mail select,html[data-version="v2"] form.mail textarea{background:#f4ead0;border-color:var(--ink);border-radius:0}
+html[data-version="v2"] .cv-row,html[data-version="v2"] ul.plain li{border-bottom:1px dotted var(--ink-soft)}
+html[data-version="v2"] .teach-tiles .tph{border:2px dashed var(--ink-soft);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(92,58,22,.09) 9px 10px)}
