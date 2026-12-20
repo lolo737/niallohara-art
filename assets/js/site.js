@@ -167,7 +167,11 @@
     var hs = el("section", "chart-hero");
     var hb = viewBtn("hero-img", hero, hi, ""); var him = document.createElement("img"); him.src = hero.img; him.alt = hero.title; hb.appendChild(him);
     hs.appendChild(hb);
-    hs.appendChild(el("p", "hero-cap", "<b>" + esc(hero.title) + "</b> <span>View the whole chart \u2192</span>"));
+    var hbuy = el("div", "hero-buy", '<h2>' + esc(hero.title) + '</h2><p class="m">' + esc([hero.medium, hero.year].filter(Boolean).join(" \u00b7 ")) + '</p>' +
+      (hero.note ? '<p>' + esc(hero.note) + '</p>' : '') +
+      (c.method ? '<p class="method">' + esc(c.method) + '</p>' : '') +
+      (hero.buy ? '<div class="buy"><p class="price"><b>' + esc(hero.price || "") + '</b><span>A2 print, 420 \u00d7 594 mm, unframed</span></p><a class="btn solid" href="' + esc(hero.buy) + '" rel="noopener" target="_blank">Buy this print \u2192</a><p class="fine">Secure payment by Stripe. Delivery in Ireland only.</p></div>' : ''));
+    hs.appendChild(hbuy);
     wrap.appendChild(hs);
     if (c.sale) {
       wrap.appendChild(el("section", "chart-sale", "<h2>" + esc(c.sale.title) + "</h2><p>" + esc(c.sale.text) + '</p><p class="price"><b>' + esc(c.sale.price) + "</b><span>" + esc(c.sale.unit || "") + '</span></p><p class="fine">' + esc(c.sale.fine || "") + "</p>"));
