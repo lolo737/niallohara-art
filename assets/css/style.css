@@ -375,3 +375,14 @@ main{animation:pagein .5s ease both}
 .tile.compact .btn.sm{font-size:.7rem;padding:.5rem .9rem;white-space:nowrap}
 .chartbanner{display:block;width:100%;box-sizing:border-box;background:var(--red);color:#fff;font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:.65rem .9rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chartbanner:hover{filter:brightness(1.1)}
+
+/* tile caption = 3 boxes. 1 title and 2 detail centred; 3 buttons pinned to the top of their box */
+.tile.compact figcaption{display:grid;grid-template-rows:3.4rem 1.7rem 3rem;padding-top:.8rem;text-align:center}
+.tile.compact .c1,.tile.compact .c2{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile.compact .c1 .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+.tile.compact .c2 .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile.compact .c3{display:flex;gap:.6rem;justify-content:center;align-items:flex-start;flex-wrap:nowrap;min-height:0;margin:0}
+.tile.compact .btn.sm{font-size:.68rem;padding:.55rem .8rem;white-space:nowrap;text-decoration:none;display:inline-block}
+.tile.compact .btn.sm.red{background:var(--red);border-color:var(--red);color:#fff}
+.tile.compact .btn.sm.red:hover{filter:brightness(1.1)}
+.tile.compact .c3 > *{margin:0!important}

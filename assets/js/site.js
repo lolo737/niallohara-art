@@ -142,12 +142,17 @@
     f.appendChild(fr);
     if (compact) {
       var isChart = key === "maps";
-      var ttl = isChart ? '<a href="maps.html">' + esc(it.title) + "</a>" : esc(it.title);
-      var fc2 = el("figcaption", null, '<div class="t">' + ttl + '</div><div class="m">' + esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</div>");
-      var act = el("div", "act");           /* fixed-height action row: same place in every tile */
+      /* three boxes: 1 title, 2 detail text (both centred), 3 buttons (aligned to the top) */
+      var fc2 = el("figcaption", null,
+        '<div class="c1"><span class="t">' + esc(it.title) + '</span></div>' +
+        '<div class="c2"><span class="m">' + esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</span></div>");
+      var act = el("div", "c3 act");
       var rb2 = readerBtn(it);
       if (rb2) { rb2.classList.add("sm"); act.appendChild(rb2); }
-      else if (isChart) act.appendChild(el("a", "chartbanner", "The Chart Room \u00b7 buy this print \u2192")).href = "maps.html";
+      else {
+        var more = el("a", "btn sm", isChart ? "View chart" : "More drawings"); more.href = isChart ? "maps.html" : "drawing.html"; act.appendChild(more);
+      }
+      if (isChart && it.buy) { var by = el("a", "btn sm red", "Buy \u00b7 " + esc(it.price || "") + " \u2192"); by.href = it.buy; by.rel = "noopener"; act.appendChild(by); }
       fc2.appendChild(act); f.appendChild(fc2);
       return f;
     }
