@@ -1,10 +1,17 @@
+@font-face{font-family:"Nova Square";src:url(../../fonts/NovaSquare-Regular.ttf);font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Regular.ttf);font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Italic.ttf);font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Medium.ttf);font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-SemiBold.ttf);font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Bold.ttf);font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-ExtraBold.ttf);font-weight:800;font-style:normal;font-display:swap}
 @font-face{font-family:"Anton";src:url(../../fonts/Anton-Regular.ttf);font-display:swap}
 /* V1 – neon cyberpunk. Same look as the Eriu security blog: near-black, cyan and amber, glitchy RGB-split headlines. */
 html[data-version="v1"]{
   --paper:#06070d;--paper-2:#0d1120;--ink:#e6f1ff;--ink-soft:#8fa3c2;--line:#1b2744;
   --red:#ff2bd6;--cyan:#00e5ff;--amber:#ffb000;--sea:#00e5ff;
-  --serif:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
-  --sans:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --serif:"Fira Sans",system-ui,sans-serif;
+  --sans:"Nova Square","Fira Sans",system-ui,sans-serif;
   --head:"Anton",Impact,"Arial Narrow Bold","Haettenschweiler",sans-serif;
   --now-link:var(--cyan);--btn-solid-ink:#06070d;color-scheme:dark}
 html[data-version="v1"] body{
@@ -14,7 +21,7 @@ html[data-version="v1"] body{
     radial-gradient(1200px 600px at 80% -10%,rgba(255,43,214,.13),transparent 60%),
     radial-gradient(900px 500px at 0% 20%,rgba(0,229,255,.10),transparent 60%),
     var(--paper);
-  font-size:1.02rem;letter-spacing:.01em}
+  font-size:1.08rem;letter-spacing:0}
 html[data-version="v1"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.35}
 html[data-version="v1"] a{color:var(--cyan)}

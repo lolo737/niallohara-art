@@ -1,9 +1,15 @@
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Regular.ttf);font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Italic.ttf);font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Medium.ttf);font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-SemiBold.ttf);font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Bold.ttf);font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-ExtraBold.ttf);font-weight:800;font-style:normal;font-display:swap}
 /* V3 – conservative animation-studio look. Clean white, deep navy, one warm accent, gentle motion. */
 html[data-version="v3"]{
   --paper:#ffffff;--paper-2:#f2f4f8;--ink:#14213d;--ink-soft:#5a6478;--line:#e3e7ee;
   --red:#ee6c3a;--sea:#2b4a72;
-  --serif:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --now-link:#ffb59a;--btn-solid-ink:#fff}
 html[data-version="v3"] body{font-size:1.05rem;line-height:1.65;background:var(--paper)}
 html[data-version="v3"] #themeBtn{display:none}
@@ -39,5 +45,5 @@ html[data-version="v3"] .now{background:var(--ink);border-radius:18px}
 html[data-version="v3"] footer.site{border-top:1px solid var(--line)}
 html[data-version="v3"] form.mail select,html[data-version="v3"] form.mail textarea{border-radius:10px;border-color:var(--line);background:var(--paper-2)}
 html[data-version="v3"] .teach-tiles .tph{border-radius:14px;border-color:var(--line);background:var(--paper-2)}
-html[data-version="v3"] .hero [data-rose]{opacity:.9}
-html[data-version="v3"] .hero [data-rose] .rose{filter:contrast(2.2) brightness(.55) saturate(1.3)}
+html[data-version="v3"] .hero [data-rose]{opacity:.7}
+html[data-version="v3"] .hero [data-rose] .rose{filter:contrast(1.3) saturate(1.1)}
