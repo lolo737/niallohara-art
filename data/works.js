@@ -71,7 +71,7 @@ window.WORKS = {
         img: "images/maps/south-coast-metal-ships.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/28E3cvgBs7li5Ch7JP1Fe0d",
         note: "Every ship lost with copper, tin, zinc, lead or steel aboard between Arklow and the Blaskets, to 1945." },
       { title: "The Wrecks of Ireland", medium: "Admiralty-style chart · A2 print", year: "2026",
-        img: "images/maps/wrecks-of-ireland.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/aFaetdetkcFC8Ot4xD1Fe0e", featured: true,
+        img: "images/maps/wrecks-of-ireland.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/aFaeVdetkcFC8Ot4xD1Fe0e", featured: true,
         note: "157 ships grouped by the metal in their holds and ordered from the shallowest to the deepest." }
     ]
   },
