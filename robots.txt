@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lolo737.github.io/niallohara-art/sitemap.xml

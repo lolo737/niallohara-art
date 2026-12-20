@@ -9,12 +9,12 @@
 window.SITE = {
   name: "Niall O'Hara",
   email: "niallohara82@gmail.com",
-  version: "0.1",
+  version: "0.2",
   instagram: "https://www.instagram.com/fstoptours/",
   imdb: "https://www.imdb.com/name/nm2840689",
   linkedin: "https://www.linkedin.com/in/niallx",
   chartRoom: "https://chart-room-ireland.netlify.app",
-  cv: "" // e.g. "assets/Niall_OHara_CV.pdf" once you drop the PDF in. Leave "" to hide the link.
+  cv: "" // Leave "" to use the built-in printable CV (cv.html). Or set e.g. "assets/Niall_OHara_CV.pdf" to link your own PDF.
 };
 
 window.WORKS = {
@@ -22,7 +22,7 @@ window.WORKS = {
   comics: {
     title: "Comics",
     intro: "Drawn in A3 hardback sketchbooks: blue-pencil roughs, then brush and dip-pen inks. Mostly stories about people being daft in the face of something much bigger than them.",
-    layout: "tall",
+    layout: "cascade",
     items: [
       { title: "The Coming Plague and What Not to Do Next Time", medium: "Graphic novel · in progress · c. 60 pages", year: "2026–",
         img: "images/comics/plague-cover.jpg", featured: true,
@@ -39,7 +39,7 @@ window.WORKS = {
   maps: {
     title: "Maps",
     intro: "The Chart Room: Admiralty-style engraved charts of Irish waters, built from modern seabed and wreck data and finished the old way. Sold as A2 prints.",
-    layout: "tall",
+    layout: "cascade",
     items: [
       { title: "Wrecks of Ireland", medium: "Admiralty-style chart · A2 print", year: "2026",
         img: "images/maps/wrecks-of-ireland.jpg", featured: true,
@@ -51,18 +51,37 @@ window.WORKS = {
   drawing: {
     title: "Drawing",
     intro: "Daily practice in ink and marker. Life drawing, sketchbooks, and the odd challenge month.",
-    layout: "tall",
+    layout: "grid",
+    filters: true,
     items: [
-      { title: "Inktober 2024", medium: "Ink", year: "2024",
+      { title: "Inktober 2024", tags: ["Ink"], medium: "Ink", year: "2024",
         img: "images/drawing/inktober-2024-01.jpg", featured: true,
         note: "An online challenge to improve inking and build good drawing habits." },
-      { title: "Life drawing", medium: "Ink and marker", year: "",
+      { title: "Life drawing", tags: ["Life drawing", "Ink"], medium: "Ink and marker", year: "",
         img: "images/drawing/life-drawing-01.jpg", featured: true,
         note: "One model, many different eyes." },
-      { title: "Sketchbook pages", medium: "Pencil and ink · A3", year: "",
+      { title: "Sketchbook pages", tags: ["Sketchbook"], medium: "Pencil and ink · A3", year: "",
         img: "images/drawing/sketchbook-01.jpg" }
     ]
   },
+
+  /* Rough-to-ink slider on the Comics page. Drop two images of the SAME page in images/comics/
+     (rough.jpg = blue pencil, ink.jpg = finished) and it comes alive. Until then it shows a demo. */
+  compare: {
+    title: "From rough to ink",
+    note: "Drag the slider. Every page starts as a loose blue-pencil rough, then gets inked with brush and dip pen.",
+    before: "images/comics/rough.jpg",
+    after: "images/comics/ink.jpg"
+  },
+
+  timeline: [
+    { y: "1991\u201392", t: "Foundation course in architecture, Col\u00e1iste Dhulaigh, Inchicore." },
+    { y: "1992\u201397", t: "Animation foundation and diploma (layout), Ballyfermot Senior College, Dublin." },
+    { y: "Studio years", t: "Layout, animation, concept art and storyboards for studios in Ireland, Germany, Italy and Singapore." },
+    { y: "2012\u201315", t: "3ds Max, Maya (Autodesk certified), After Effects and Illustrator courses in Berlin." },
+    { y: "2024", t: "Inktober: a month of daily inking." },
+    { y: "2026", t: "Home to Skerries. Drawing the plague graphic novel and launching The Chart Room." }
+  ],
 
   /* Animation: videos are YouTube IDs (the bit after /embed/ or ?v=).
      Titles were matched to the old WordPress page in order. CHECK them. */

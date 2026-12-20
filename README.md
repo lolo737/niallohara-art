@@ -2,7 +2,17 @@
 
 Portfolio site for Niall O'Hara, an artist and animator based in Skerries, Co. Dublin: comics and graphic novels, Admiralty-style charts (The Chart Room), drawing, and a career in feature and series animation.
 
-**Version 0.1** · plain HTML, CSS and JavaScript · hosted on GitHub Pages · no build step, no dependencies, no cookies or trackers.
+**Version 0.2** · plain HTML, CSS and JavaScript · hosted on GitHub Pages · no build step, no dependencies, no cookies or trackers.
+
+## New in v0.2
+- Half-screen cascade layout for Comics and Maps (image fills one half, text the other, alternating, drop shadow underneath).
+- Dark mode toggle (remembers the choice, follows the device setting by default).
+- Animated hero with a slowly turning compass rose that drifts as you scroll, plus a ticker band.
+- "Slow on purpose" process strip, a timeline on About, and a rough-to-ink drag slider on Comics.
+- Lightbox with next/previous, arrow keys and swipe. Filter chips on Drawing. Scroll reveals, progress bar, back-to-top.
+- Printable CV page (`cv.html`) that saves cleanly as a PDF.
+- Search and sharing: sitemap, robots.txt, structured data, favicon, social preview image.
+- A small surprise: type "cat" on any page.
 
 ## What's in it
 - **Seven pages and a 404:** Home, Comics, Maps, Animation, Drawing, About, Contact.
@@ -33,4 +43,4 @@ Extras: `featured: true` shows an item on the home page. Videos take a YouTube I
 ## Still to do
 - Real images (mostly from Instagram `@fstoptours`).
 - Check the video titles on the Animation page (matched by order from the old WordPress site).
-- Possible v0.2: alternating full-half-screen image layout, sitemap and `robots.txt` once the final web address is fixed, custom domain, more pages as projects finish.
+- Rough-to-ink slider needs two images of the same page (`images/comics/rough.jpg` and `ink.jpg`). Possible v0.3: custom domain, Stripe print sales, more pages as projects finish.
