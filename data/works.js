@@ -50,11 +50,29 @@ window.WORKS = {
   maps: {
     title: "Maps",
     intro: "The Chart Room: Admiralty-style engraved charts of Irish waters, built from modern seabed and wreck data and finished the old way. Sold as A2 prints.",
-    layout: "cascade",
+    layout: "cascade", fit: "contain",
     items: [
-      { title: "Wrecks of Ireland", medium: "Admiralty-style chart · A2 print", year: "2026",
+      { title: "The Skerries Islands, Balbriggan to Loughshinny", medium: "Admiralty-style chart · A2 print", year: "2026",
+        img: "images/maps/skerries-islands.jpg", featured: true,
+        note: "A chart of every wreck recorded off the Skerries coast, from 1534 to the present day, with a register down both margins." },
+      { title: "The Skerries Islands, Bettystown to Lambay", medium: "Admiralty-style chart · A2 print", year: "2026",
+        img: "images/maps/skerries-to-lambay.jpg",
+        note: "Sheet the first. Wrecks to 1903 over the land after Lewis's county map of 1846, with a list of cargoes worth the noting." },
+      { title: "The Bay of Dublin, 1803", medium: "Admiralty-style chart · A2 print", year: "2026",
+        img: "images/maps/dublin-bay.jpg", featured: true,
+        note: "The bay as it lay in 1803, before the Bull Wall was built and the island rose, after Captain Bligh's survey." },
+      { title: "The Boyne & Dundalk Bay", medium: "Admiralty-style chart · A2 print", year: "2026",
+        img: "images/maps/boyne-dundalk-bay.jpg",
+        note: "Wrecks to 1903 from Gormanston to Carlingford, with the ancient ruins of the Boyne and the Faerie places the people warn you about." },
+      { title: "The Spanish Armada off Sligo, 1588", medium: "Admiralty-style chart · A2 print", year: "2026",
+        img: "images/maps/sligo-armada-1588.jpg",
+        note: "Where the Armada came ashore at Streedagh, and the flight of Captain Francisco de Cuéllar." },
+      { title: "Sunken Metal Ships of the South Coast", medium: "Admiralty-style chart · A2 print", year: "2026",
+        img: "images/maps/south-coast-metal-ships.jpg",
+        note: "Every ship lost with copper, tin, zinc, lead or steel aboard between Arklow and the Blaskets, to 1945." },
+      { title: "The Wrecks of Ireland", medium: "Admiralty-style chart · A2 print", year: "2026",
         img: "images/maps/wrecks-of-ireland.jpg", featured: true,
-        note: "Irish waters, the wrecks on the seabed, and the old chart-maker's conventions." }
+        note: "157 ships grouped by the metal in their holds and ordered from the shallowest to the deepest." }
     ],
     extra: { text: "See the full range and order prints at The Chart Room", href: "chartRoom" }
   },

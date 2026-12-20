@@ -154,7 +154,7 @@
   document.querySelectorAll("[data-gallery]").forEach(function (box) {
     var c = W[box.getAttribute("data-gallery")]; if (!c) return;
     if (c.layout === "cascade") {
-      box.className = "cascade";
+      box.className = "cascade" + (c.fit === "contain" ? " fit" : "");
       c.items.forEach(function (it, i) { box.appendChild(row(it, i)); });
     } else {
       box.className = "gallery";
