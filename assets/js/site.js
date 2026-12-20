@@ -165,6 +165,7 @@
       var act = el("div", "c3 act");
       var rb2 = readerBtn(it);
       if (rb2) { rb2.classList.add("sm"); act.appendChild(rb2); }
+      else if (isChart) { /* charts: only the Buy button here, no link into the maps page */ }
       else {
         var more = el("a", "btn sm", isChart ? "View chart" : "More drawings"); more.href = isChart ? "maps.html" : "drawing.html"; act.appendChild(more);
       }

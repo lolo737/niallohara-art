@@ -54,7 +54,7 @@ window.WORKS = {
     layout: "charts",
     items: [
       { title: "The Skerries Islands, Balbriggan to Loughshinny", medium: "Admiralty-style chart · A2 print", year: "2026",
-        img: "images/maps/skerries-islands.jpg", wide: true, price: "\u20ac55", buy: "https://buy.stripe.com/14A6oHaeK2J7bvJ1py6Na00", featured: true,
+        img: "images/maps/skerries-islands.jpg", wide: true, price: "\u20ac55", buy: "https://buy.stripe.com/14A6oHaeK2J7bvJ1py6Na00",
         note: "A chart of every wreck recorded off the Skerries coast, from 1534 to the present day, with a register down both margins." },
       { title: "The Skerries Islands, Bettystown to Lambay", medium: "Admiralty-style chart · A2 print", year: "2026",
         img: "images/maps/skerries-to-lambay.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/dRmbJ13Qm2J7czN8S06Na01",
@@ -72,7 +72,7 @@ window.WORKS = {
         img: "images/maps/south-coast-metal-ships.jpg", wide: true, price: "\u20ac55", buy: "https://buy.stripe.com/bJe14n3Qm0AZ1V9c4c6Na05",
         note: "Every ship lost with copper, tin, zinc, lead or steel aboard between Arklow and the Blaskets, to 1945." },
       { title: "The Wrecks of Ireland", medium: "Admiralty-style chart · A2 print", year: "2026",
-        img: "images/maps/wrecks-of-ireland.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/14A8wP0Eaabz0R59W46Na06", featured: true,
+        img: "images/maps/wrecks-of-ireland.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/14A8wP0Eaabz0R59W46Na06",
         note: "157 ships grouped by the metal in their holds and ordered from the shallowest to the deepest." }
     ]
   },
@@ -97,7 +97,7 @@ window.WORKS = {
       { title: "Campfire", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_051.jpg" },
       { title: "Seated pose", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_img_001.jpg" },
       { title: "Reclining pose", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_06_2019_001.jpg" },
-      { title: "Standing pose with a staff", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_04_2019_002.jpg", featured: true },
+      { title: "Standing pose with a staff", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_04_2019_002.jpg" },
       { title: "Standing study", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_02_2019_007.jpg" },
       { title: "Long pose", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_02_2019_006.jpg" },
       { title: "Quick ink pose", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_02_2019_004.jpg" },
