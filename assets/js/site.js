@@ -134,14 +134,21 @@
   }
   /* compact = uniform caption (title, one line of detail) so rows always line up.
      Notes, reader buttons and tags live on the full pages, not on the home page. */
-  function tile(it, compact) {
+  function tile(it, compact, key) {
     var f = el("figure", "tile rv" + (compact ? " compact" : ""));
     if (it.tags) f.dataset.tags = it.tags.join("|");
     var fr = mkFrame(it);
     if (compact && it.warn) fr.appendChild(el("span", "tag", esc(it.warn)));
     f.appendChild(fr);
     if (compact) {
-      f.appendChild(el("figcaption", null, '<div class="t">' + esc(it.title) + '</div><div class="m">' + esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</div>"));
+      var isChart = key === "maps";
+      var ttl = isChart ? '<a href="maps.html">' + esc(it.title) + "</a>" : esc(it.title);
+      var fc2 = el("figcaption", null, '<div class="t">' + ttl + '</div><div class="m">' + esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</div>");
+      var act = el("div", "act");           /* fixed-height action row: same place in every tile */
+      var rb2 = readerBtn(it);
+      if (rb2) { rb2.classList.add("sm"); act.appendChild(rb2); }
+      else if (isChart) act.appendChild(el("a", "chartbanner", "The Chart Room \u00b7 buy this print \u2192")).href = "maps.html";
+      fc2.appendChild(act); f.appendChild(fc2);
       return f;
     }
     var fc = el("figcaption", null, caption(it) + warnTag(it)); var rb = readerBtn(it); if (rb) { rb.style.marginTop = ".7rem"; fc.appendChild(rb); }
@@ -267,7 +274,7 @@
   var feat = document.querySelector("[data-featured]");
   if (feat) {
     feat.className = "gallery";
-    ["comics", "maps", "drawing"].forEach(function (k) { W[k].items.forEach(function (it) { if (it.featured) feat.appendChild(tile(it, true)); }); });
+    ["comics", "maps", "drawing"].forEach(function (k) { W[k].items.forEach(function (it) { if (it.featured) feat.appendChild(tile(it, true, k)); }); });
   }
 
   /* ---------- rough -> ink slider ---------- */

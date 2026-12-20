@@ -369,3 +369,9 @@ main{animation:pagein .5s ease both}
 .tile.compact figcaption .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .tile.compact figcaption .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile.compact .frame .tag{position:absolute;top:.6rem;left:.6rem;z-index:2;background:var(--paper);padding:.15rem .5rem;margin:0}
+
+.tile.compact .act{min-height:2.6rem;margin-top:.7rem;display:flex;align-items:flex-start}
+.tile.compact .t a{color:inherit;text-decoration:none}.tile.compact .t a:hover{text-decoration:underline}
+.tile.compact .btn.sm{font-size:.7rem;padding:.5rem .9rem;white-space:nowrap}
+.chartbanner{display:block;width:100%;box-sizing:border-box;background:var(--red);color:#fff;font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:.65rem .9rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chartbanner:hover{filter:brightness(1.1)}
