@@ -386,3 +386,12 @@ main{animation:pagein .5s ease both}
 .tile.compact .btn.sm.red{background:var(--red);border-color:var(--red);color:#fff}
 .tile.compact .btn.sm.red:hover{filter:brightness(1.1)}
 .tile.compact .c3 > *{margin:0!important}
+
+/* teaching photo placeholders: row 1 portrait+landscape, row 2 landscape+portrait, equal height per row */
+.teach-tiles{margin:1.2rem 0 1.6rem;display:grid;gap:1rem}
+.teach-tiles .trow{display:grid;gap:1rem;align-items:start}
+.teach-tiles .r1{grid-template-columns:.75fr 1.333fr}
+.teach-tiles .r2{grid-template-columns:1.333fr .75fr}
+.teach-tiles .tph{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--line,#c9c2b0);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(0,0,0,.035) 9px 10px);color:var(--ink-soft);font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:.5rem}
+.teach-tiles .tph.p{aspect-ratio:3/4}
+.teach-tiles .tph.l{aspect-ratio:4/3}
