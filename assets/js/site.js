@@ -1,6 +1,6 @@
 /* Niall O'Hara portfolio v0.2
    Builds header, footer, galleries (grid + half-screen cascade), filters, lightbox,
-   videos, rough-to-ink slider, marquee, dark mode, scroll reveals and a few surprises.
+   videos, rough-to-ink slider, dark mode, scroll reveals and a few surprises.
    No build step, no dependencies. */
 (function () {
   var S = window.SITE, W = window.WORKS;
@@ -234,27 +234,64 @@
   var tl = document.querySelector("[data-timeline]");
   if (tl) tl.innerHTML = W.timeline.map(function (t) { return '<li class="rv"><span class="y">' + esc(t.y) + "</span><span>" + esc(t.t) + "</span></li>"; }).join("");
 
-  /* ---------- marquee ---------- */
-  var mq = document.querySelector("[data-marquee]");
-  if (mq) {
-    var words = mq.getAttribute("data-marquee").split("|"), one = words.map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("");
-    mq.innerHTML = '<div class="track" aria-hidden="true">' + one + one + one + one + "</div>";
-    mq.setAttribute("role", "presentation");
-  }
-
-  /* ---------- compass rose (hero) ---------- */
+  /* ---------- compass rose (hero): hand-inked, wobbly, faded, like the chart room maps ---------- */
   var rs = document.querySelector("[data-rose]");
   if (rs) {
-    var s = '<svg class="rose" viewBox="-200 -200 400 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">';
-    [190, 176, 120, 100].forEach(function (r) { s += '<circle r="' + r + '"/>'; });
-    for (var a = 0; a < 360; a += 5) {
-      var big = a % 45 === 0, r1 = 176, r2 = big ? 190 : (a % 15 === 0 ? 184 : 180), rad = a * Math.PI / 180;
-      s += '<line x1="' + (Math.sin(rad) * r1).toFixed(1) + '" y1="' + (-Math.cos(rad) * r1).toFixed(1) + '" x2="' + (Math.sin(rad) * r2).toFixed(1) + '" y2="' + (-Math.cos(rad) * r2).toFixed(1) + '"/>';
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function j(n) { return (rnd() - .5) * n; }
+    function P(x, y) { return x.toFixed(1) + " " + y.toFixed(1); }
+    // a circle drawn by hand: radius drifts, and the pen overshoots where it started
+    function wcircle(r, sw, op, dash) {
+      var n = 48, st = rnd() * 6.28, d = "", ph = rnd() * 6.28, amp = r * .012;
+      for (var i = 0; i <= n + 2; i++) {
+        var t = st + i / n * 6.2832, rr = r + Math.sin(t * 3 + ph) * amp + j(r * .006);
+        d += (i ? "L" : "M") + P(Math.cos(t) * rr, Math.sin(t) * rr);
+      }
+      return '<path d="' + d + '" stroke-width="' + sw + '" opacity="' + op + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + ' stroke-linejoin="round"/>';
     }
-    s += '<path d="M0-170 L18-18 L170 0 L18 18 L0 170 L-18 18 L-170 0 L-18-18Z" fill="currentColor" fill-opacity=".09"/>';
-    s += '<path d="M0-120 L9-9 L120 0 L9 9 L0 120 L-9 9 L-120 0 L-9-9Z" transform="rotate(45)" fill="currentColor" fill-opacity=".05"/>';
-    s += '<path d="M0-186 L8-150 L0-160 L-8-150Z" fill="#cf3f2e" stroke="none"/></svg>';
-    rs.innerHTML = s; rose = rs.querySelector(".rose");
+    // a line that wanders a little
+    function wline(x1, y1, x2, y2, sw, op) {
+      var mx = (x1 + x2) / 2 + j(3), my = (y1 + y2) / 2 + j(3);
+      return '<path d="M' + P(x1 + j(1.5), y1 + j(1.5)) + " Q" + P(mx, my) + " " + P(x2 + j(1.5), y2 + j(1.5)) + '" stroke-width="' + sw + '" opacity="' + op + '"/>';
+    }
+    function poly(pts, fill, sw, op) {
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + P(p[0] + j(2.5), p[1] + j(2.5)); }).join("") + "Z";
+      return '<path d="' + d + '" stroke-width="' + sw + '" opacity="' + op + '"' + (fill ? ' fill="currentColor" fill-opacity="' + fill + '"' : "") + ' stroke-linejoin="round"/>';
+    }
+    var g = '<svg class="rose" viewBox="-210 -210 420 420" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">' +
+      '<defs><filter id="inkf" x="-10%" y="-10%" width="120%" height="120%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="5"/><feGaussianBlur stdDeviation=".7"/></filter>' +
+      '<filter id="fade"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="g"/>' +
+      '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.45" result="m"/>' +
+      '<feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>' +
+      '<g filter="url(#fade)"><g filter="url(#inkf)">';
+    g += wcircle(190, 1.4, .9) + wcircle(188, .7, .5) + wcircle(172, 1, .8) + wcircle(118, .9, .6, "5 4") + wcircle(98, 1.1, .7);
+    for (var d0 = 0; d0 < 360; d0 += 5) {
+      if (rnd() < .12) continue; // the odd tick missed
+      var big = d0 % 45 === 0, r1 = 172, r2 = big ? 195 : (d0 % 15 === 0 ? 185 : 179), rad = d0 * Math.PI / 180;
+      g += wline(Math.sin(rad) * r1, -Math.cos(rad) * r1, Math.sin(rad) * r2, -Math.cos(rad) * r2, big ? 1.6 : .8, .8);
+    }
+    // rhumb lines, faint, crossing behind everything
+    for (var k = 0; k < 16; k++) {
+      var an = k * 22.5 * Math.PI / 180;
+      g += wline(Math.sin(an) * 98, -Math.cos(an) * 98, Math.sin(an) * 172, -Math.cos(an) * 172, .5, .35);
+    }
+    // main four points, half shaded the way an engraver does it
+    g += poly([[0, -168], [17, -17], [168, 0], [17, 17], [0, 168], [-17, 17], [-168, 0], [-17, -17]], .1, 1.3, .9);
+    g += poly([[0, -168], [17, -17], [0, 0]], .28, .6, .6) + poly([[168, 0], [17, 17], [0, 0]], .28, .6, .6) +
+         poly([[0, 168], [-17, 17], [0, 0]], .28, .6, .6) + poly([[-168, 0], [-17, -17], [0, 0]], .28, .6, .6);
+    var dg = 118, dd = dg * .7071;
+    g += poly([[dd, -dd], [10, -10], [-dd, -dd], [-10, -10], [-dd, dd], [-10, 10], [dd, dd], [10, 10]], .05, .9, .7);
+    g += wcircle(7, 1, .8);
+    // north: red, but not tidy
+    g += poly([[0, -190], [9, -150], [0, -160], [-9, -150]], .0, 0, 0).replace('opacity="0"', 'opacity="0"');
+    g += '<path d="M' + P(0 + j(1), -192) + " L" + P(9 + j(2), -150) + " L" + P(0, -160 + j(2)) + " L" + P(-9 + j(2), -150) + 'Z" fill="#cf3f2e" fill-opacity=".85" stroke="#cf3f2e" stroke-width=".8"/>';
+    // an N, drawn with a shaky pen
+    g += '<path d="M-6 -207 L-6 -197 L6 -207 L6 -197" stroke-width="1.5" opacity=".8" fill="none"/>';
+    g += '</g></g></svg>';
+    rs.innerHTML = g; rose = rs.querySelector(".rose");
   }
 
   /* ---------- links / bits ---------- */
