@@ -289,3 +289,11 @@ main{animation:pagein .5s ease both}
 .buy .price b{font-family:"IM Fell French Canon",Georgia,serif;font-size:2rem;font-weight:400}
 .buy .price span{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:var(--ink-soft)}
 .buy .fine{font-size:.85rem!important;color:var(--ink-soft);margin:.8rem 0 0!important}
+
+/* maps overview gallery: whole charts, never cropped */
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.2rem;margin:.5rem 0 2rem}
+.mapgrid .mg{background:none;border:0;padding:0;cursor:zoom-in;text-align:center;font:inherit;color:inherit}
+.mapgrid .mg img{display:block;width:100%;height:240px;object-fit:contain;background:rgba(0,0,0,.04);padding:.4rem;box-sizing:border-box}
+.mapgrid .mg span{display:block;font-family:"IM Fell English",Georgia,serif;font-size:.95rem;margin-top:.45rem;line-height:1.25}
+.mapgrid .mg:hover img,.mapgrid .mg:focus-visible img{outline:2px solid var(--red)}
+.cascade.fit .frame.half{padding:0 clamp(1rem,3vw,3rem);box-sizing:border-box}

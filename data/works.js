@@ -17,7 +17,6 @@ window.SITE = {
   instagram: "https://www.instagram.com/fstoptours/",
   imdb: "https://www.imdb.com/name/nm2840689",
   linkedin: "https://www.linkedin.com/in/niallx",
-  chartRoom: "https://chart-room-ireland.netlify.app",
   cv: "" // Leave "" to use the built-in printable CV (cv.html). Or set e.g. "assets/Niall_OHara_CV.pdf" to link your own PDF.
 };
 
@@ -48,7 +47,7 @@ window.WORKS = {
   },
 
   maps: {
-    title: "Maps",
+    title: "Maps", overview: true,
     intro: "The Chart Room: Admiralty-style engraved charts of Irish waters, built from modern seabed and wreck data and finished the old way. Sold as A2 prints.",
     layout: "cascade", fit: "contain",
     items: [

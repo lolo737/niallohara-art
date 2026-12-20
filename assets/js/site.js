@@ -159,6 +159,18 @@
   document.querySelectorAll("[data-gallery]").forEach(function (box) {
     var c = W[box.getAttribute("data-gallery")]; if (!c) return;
     if (c.layout === "cascade") {
+      if (c.overview) {
+        var ov = el("div", "wrap"), grid = el("div", "mapgrid");
+        var olist = c.items.map(function (it) { return { src: it.img, alt: it.title, cap: it.title }; });
+        c.items.forEach(function (it, k) {
+          var b = el("button", "mg", ""); b.type = "button"; b.setAttribute("aria-label", "View " + it.title);
+          var im2 = document.createElement("img"); im2.src = it.img; im2.alt = it.title; im2.loading = "lazy";
+          b.appendChild(im2); b.appendChild(el("span", "", esc(it.title)));
+          b.addEventListener("click", function () { openList(olist, k); });
+          grid.appendChild(b);
+        });
+        ov.appendChild(grid); box.parentNode.insertBefore(ov, box);
+      }
       box.className = "cascade" + (c.fit === "contain" ? " fit" : "");
       c.items.forEach(function (it, i) { box.appendChild(row(it, i)); });
     } else {
