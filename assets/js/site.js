@@ -355,7 +355,17 @@
   var form = document.getElementById("mailform");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent(form.topic.value) + "&body=" + encodeURIComponent(form.msg.value);
+    var note = document.getElementById("mailnote"), btn = form.querySelector("button[type=submit]");
+    var fd = new FormData(form); fd.set("subject", "Art website: " + form.topic.value);
+    note.textContent = "Sending\u2026"; btn.disabled = true;
+    fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.success) { form.reset(); note.textContent = "Thanks, message sent. I\u2019ll reply soon."; }
+        else throw new Error("fail");
+      })
+      .catch(function () { note.innerHTML = 'Sorry, that didn\u2019t send. Please email <a href="mailto:' + S.email + '">' + S.email + "</a> instead."; })
+      .then(function () { btn.disabled = false; });
   });
 
   /* ---------- scroll reveal ---------- */

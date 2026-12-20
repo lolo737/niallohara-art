@@ -15,9 +15,9 @@
 <meta property="og:url" content="https://lolo737.github.io/niallohara-art/contact.html">
 <meta property="og:image" content="https://lolo737.github.io/niallohara-art/images/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/style.css?v=20261220p">
-<link rel="stylesheet" href="assets/css/themes/studio.css?v=20261220p">
-<link rel="stylesheet" href="assets/css/themes/v5.css?v=20261220p">
+<link rel="stylesheet" href="assets/css/style.css?v=20261220q">
+<link rel="stylesheet" href="assets/css/themes/studio.css?v=20261220q">
+<link rel="stylesheet" href="assets/css/themes/v5.css?v=20261220q">
 </head>
 <body>
 <a class="skip" href="V5/contact.html#main">Skip to content</a>
@@ -27,13 +27,20 @@
 <div class="page-head"><p class="eyebrow">Contact</p><h1>Say hello</h1>
 <p class="intro">For residencies, commissions, animation work or print enquiries. Email is best.</p></div>
 <div class="cols">
-<form class="mail" id="mailform">
+<form class="mail" id="mailform" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="992deb88-cb3c-4f27-ba35-7887ce752302">
+<input type="hidden" name="from_name" value="Niall O'Hara, art website">
+<input type="hidden" name="subject" value="Message from your art website">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+<div><label for="nm">Your name</label><input id="nm" name="name" required autocomplete="name"></div>
+<div><label for="em">Your email</label><input id="em" name="email" type="email" required autocomplete="email"></div>
 <div><label for="topic">What’s it about?</label>
 <select id="topic" name="topic">
 <option>Residency or exhibition</option><option>Commission</option><option>Animation or creative work</option><option>Chart Room print enquiry</option><option>Something else</option></select></div>
-<div><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="A few lines is plenty."></textarea></div>
-<div><button class="btn solid" type="submit">Open in my email app</button></div>
-<p style="font-size:.9rem;color:var(--ink-soft)">This opens your own email app with the message ready to send. Nothing is stored on this site.</p>
+<div><label for="msg">Message</label><textarea id="msg" name="message" required placeholder="A few lines is plenty."></textarea></div>
+<div><button class="btn solid" type="submit">Send message</button></div>
+<p id="mailnote" role="status" aria-live="polite" style="font-size:.95rem;min-height:1.4em;margin:0"></p>
+<p style="font-size:.9rem;color:var(--ink-soft)">Goes straight to my inbox. I only use your details to reply.</p>
 </form>
 <div class="prose">
 <h3>Direct</h3>
@@ -46,8 +53,8 @@
 </div>
 </main>
 <footer id="ftr"></footer>
-<script src="data/works.js?v=20261220p"></script>
+<script src="data/works.js?v=20261220q"></script>
 <script src="data/insta.js"></script>
-<script src="assets/js/site.js?v=20261220p"></script>
+<script src="assets/js/site.js?v=20261220q"></script>
 </body>
 </html>
