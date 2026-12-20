@@ -155,22 +155,63 @@
     return r;
   }
 
+  /* ---------- charts page: hero, sale blurb, tiled gallery, whole-chart view with buy ---------- */
+  function renderCharts(box, c) {
+    box.className = "charts"; box.innerHTML = "";
+    var items = c.items, wrap = el("div", "wrap");
+    function viewBtn(cls, it, k, inner) {
+      var b = el("button", cls, inner); b.type = "button"; b.setAttribute("aria-label", "View and buy " + it.title);
+      b.addEventListener("click", function () { openChart(k); }); return b;
+    }
+    var hi = c.hero || 0, hero = items[hi];
+    var hs = el("section", "chart-hero");
+    var hb = viewBtn("hero-img", hero, hi, ""); var him = document.createElement("img"); him.src = hero.img; him.alt = hero.title; hb.appendChild(him);
+    hs.appendChild(hb);
+    hs.appendChild(el("p", "hero-cap", "<b>" + esc(hero.title) + "</b> <span>View the whole chart \u2192</span>"));
+    wrap.appendChild(hs);
+    if (c.sale) {
+      wrap.appendChild(el("section", "chart-sale", "<h2>" + esc(c.sale.title) + "</h2><p>" + esc(c.sale.text) + '</p><p class="price"><b>' + esc(c.sale.price) + "</b><span>" + esc(c.sale.unit || "") + '</span></p><p class="fine">' + esc(c.sale.fine || "") + "</p>"));
+    }
+    var grid = el("div", "chart-tiles");
+    items.forEach(function (it, k) {
+      var t = viewBtn("ct" + (it.wide ? " wide" : ""), it, k, "");
+      var im = document.createElement("img"); im.src = it.img; im.alt = it.title; im.loading = "lazy";
+      var f = el("span", "tp"); f.appendChild(im); t.appendChild(f);
+      t.appendChild(el("span", "cap", "<b>" + esc(it.title) + "</b><i>" + esc(it.price || "") + "</i>"));
+      grid.appendChild(t);
+    });
+    wrap.appendChild(grid); box.appendChild(wrap);
+
+    var cd = el("div", "cd", '<button class="x" type="button" aria-label="Close">\u00d7</button><button class="pv" type="button" aria-label="Previous chart">\u2039</button><button class="nx" type="button" aria-label="Next chart">\u203a</button>' +
+      '<div class="cd-in"><div class="cd-img"><img alt=""></div><div class="cd-txt"></div></div>');
+    cd.setAttribute("role", "dialog"); cd.setAttribute("aria-modal", "true"); cd.setAttribute("aria-label", "Chart");
+    document.body.appendChild(cd);
+    var ci = 0, back = null;
+    function showChart(k) {
+      ci = (k + items.length) % items.length; var it = items[ci];
+      var im = cd.querySelector(".cd-img img"); im.src = it.img; im.alt = it.title;
+      cd.querySelector(".cd-txt").innerHTML = '<span class="num">' + pad(ci + 1) + " / " + pad(items.length) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
+        esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : "") +
+        (it.buy ? '<div class="buy"><p class="price"><b>' + esc(it.price || "") + '</b><span>A2 print, 420 \u00d7 594 mm, unframed</span></p><a class="btn solid" href="' + esc(it.buy) + '" rel="noopener" target="_blank">Buy this print \u2192</a><p class="fine">Secure payment by Stripe. Delivery in Ireland only.</p></div>' : "");
+      cd.scrollTop = 0;
+    }
+    function openChart(k) { back = document.activeElement; showChart(k); cd.classList.add("on"); document.body.classList.add("noscroll"); cd.querySelector(".x").focus(); }
+    function closeChart() { cd.classList.remove("on"); document.body.classList.remove("noscroll"); if (back) back.focus(); }
+    cd.querySelector(".x").addEventListener("click", closeChart);
+    cd.querySelector(".pv").addEventListener("click", function () { showChart(ci - 1); });
+    cd.querySelector(".nx").addEventListener("click", function () { showChart(ci + 1); });
+    cd.addEventListener("click", function (e) { if (e.target === cd || e.target.classList.contains("cd-in") || e.target.classList.contains("cd-img")) closeChart(); });
+    document.addEventListener("keydown", function (e) {
+      if (!cd.classList.contains("on")) return;
+      if (e.key === "Escape") closeChart(); else if (e.key === "ArrowRight") showChart(ci + 1); else if (e.key === "ArrowLeft") showChart(ci - 1);
+    });
+  }
+
   /* ---------- galleries ---------- */
   document.querySelectorAll("[data-gallery]").forEach(function (box) {
     var c = W[box.getAttribute("data-gallery")]; if (!c) return;
+    if (c.layout === "charts") { renderCharts(box, c); return; }
     if (c.layout === "cascade") {
-      if (c.overview) {
-        var ov = el("div", "wrap"), grid = el("div", "mapgrid");
-        var olist = c.items.map(function (it) { return { src: it.img, alt: it.title, cap: it.title }; });
-        c.items.forEach(function (it, k) {
-          var b = el("button", "mg", ""); b.type = "button"; b.setAttribute("aria-label", "View " + it.title);
-          var im2 = document.createElement("img"); im2.src = it.img; im2.alt = it.title; im2.loading = "lazy";
-          b.appendChild(im2); b.appendChild(el("span", "", esc(it.title)));
-          b.addEventListener("click", function () { openList(olist, k); });
-          grid.appendChild(b);
-        });
-        ov.appendChild(grid); box.parentNode.insertBefore(ov, box);
-      }
       box.className = "cascade" + (c.fit === "contain" ? " fit" : "");
       c.items.forEach(function (it, i) { box.appendChild(row(it, i)); });
     } else {

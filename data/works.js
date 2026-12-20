@@ -47,12 +47,13 @@ window.WORKS = {
   },
 
   maps: {
-    title: "Maps", overview: true,
+    title: "Maps", hero: 0,
+    sale: { title: "The Chart Room", text: "Admiralty-style engraved charts of Irish waters, built from modern seabed and wreck data and finished the old way. Every chart is an A2 print, 420 \u00d7 594 mm, unframed. Pick one below to see the whole chart, then buy it.", price: "\u20ac55", unit: "each, A2 print", fine: "Secure payment by Stripe. Delivery in Ireland only." },
     intro: "The Chart Room: Admiralty-style engraved charts of Irish waters, built from modern seabed and wreck data and finished the old way. Sold as A2 prints.",
-    layout: "cascade", fit: "contain",
+    layout: "charts",
     items: [
       { title: "The Skerries Islands, Balbriggan to Loughshinny", medium: "Admiralty-style chart · A2 print", year: "2026",
-        img: "images/maps/skerries-islands.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/fZu00j2KC7lifcRaW11Fe08", featured: true,
+        img: "images/maps/skerries-islands.jpg", wide: true, price: "\u20ac55", buy: "https://buy.stripe.com/fZu00j2KC7lifcRaW11Fe08", featured: true,
         note: "A chart of every wreck recorded off the Skerries coast, from 1534 to the present day, with a register down both margins." },
       { title: "The Skerries Islands, Bettystown to Lambay", medium: "Admiralty-style chart · A2 print", year: "2026",
         img: "images/maps/skerries-to-lambay.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/14AbJ1fxo5da1m15BH1Fe09",
@@ -67,7 +68,7 @@ window.WORKS = {
         img: "images/maps/sligo-armada-1588.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/00w5kDetk7li1m1ggl1Fe0c",
         note: "Where the Armada came ashore at Streedagh, and the flight of Captain Francisco de Cuéllar." },
       { title: "Sunken Metal Ships of the South Coast", medium: "Admiralty-style chart · A2 print", year: "2026",
-        img: "images/maps/south-coast-metal-ships.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/28E3cvgBs7li5Ch7JP1Fe0d",
+        img: "images/maps/south-coast-metal-ships.jpg", wide: true, price: "\u20ac55", buy: "https://buy.stripe.com/28E3cvgBs7li5Ch7JP1Fe0d",
         note: "Every ship lost with copper, tin, zinc, lead or steel aboard between Arklow and the Blaskets, to 1945." },
       { title: "The Wrecks of Ireland", medium: "Admiralty-style chart · A2 print", year: "2026",
         img: "images/maps/wrecks-of-ireland.jpg", price: "\u20ac55", buy: "https://buy.stripe.com/aFaeVdetkcFC8Ot4xD1Fe0e", featured: true,
