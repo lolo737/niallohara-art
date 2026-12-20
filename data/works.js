@@ -6,6 +6,10 @@
    placeholder with the title, so nothing looks broken.
    ============================================================ */
 
+/* Your old WordPress site hosts some images. They are linked from there for now.
+   Keep that site online, or replace these with local copies in images/ later. */
+var WP = "https://niallcreative.wordpress.com/wp-content/uploads/";
+
 window.SITE = {
   name: "Niall O'Hara",
   email: "niallohara82@gmail.com",
@@ -27,9 +31,11 @@ window.WORKS = {
       { title: "The Coming Plague and What Not to Do Next Time", medium: "Graphic novel · in progress · c. 60 pages", year: "2026–",
         img: "images/comics/plague-cover.jpg", featured: true,
         note: "Society as the protagonist, set mostly in Berlin, Dublin and Asia: a critique of how decisions were made in the last pandemic, and a sketch of what not to repeat." },
-      { title: "Astro Cat", medium: "Short comic · finished", year: "",
+      { title: "Astro Cat", medium: "Short comic · finished · 11 pages", year: "",
         img: "images/comics/astro-cat-01.jpg", featured: true,
-        note: "Cats are aliens. This is the proof." },
+        pages: ["01","02","03","04","05","06","07","08","09","10","11"].map(function (n) { return "images/comics/astro-cat-" + n + ".jpg"; }),
+        warn: "Adult themes",
+        note: "Cats are aliens. This is the proof. Blue-pencil roughs, ink and watercolour wash on paper." },
       { title: "Corona Party", medium: "Comic · unfinished", year: "",
         img: "images/comics/corona-party-01.jpg",
         note: "Set the day after Corona." }
@@ -54,24 +60,40 @@ window.WORKS = {
     layout: "grid",
     filters: true,
     items: [
-      { title: "Inktober 2024", tags: ["Ink"], medium: "Ink", year: "2024",
-        img: "images/drawing/inktober-2024-01.jpg", featured: true,
-        note: "An online challenge to improve inking and build good drawing habits." },
-      { title: "Life drawing", tags: ["Life drawing", "Ink"], medium: "Ink and marker", year: "",
-        img: "images/drawing/life-drawing-01.jpg", featured: true,
-        note: "One model, many different eyes." },
-      { title: "Sketchbook pages", tags: ["Sketchbook"], medium: "Pencil and ink · A3", year: "",
-        img: "images/drawing/sketchbook-01.jpg" }
+      { title: "Moon fairy", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_033.jpg", featured: true },
+      { title: "Wolf in the pines", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_034.jpg" },
+      { title: "Summoning circle", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_035.jpg", featured: true },
+      { title: "Tentacled chef", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_038.jpg" },
+      { title: "Man and the moon", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_041.jpg" },
+      { title: "Message in a bottle", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_042.jpg" },
+      { title: "Red devil with a trident", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_049.jpg" },
+      { title: "Forest bird", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_050.jpg" },
+      { title: "Campfire", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_051.jpg" },
+      { title: "Seated pose", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_img_001.jpg" },
+      { title: "Reclining pose", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_06_2019_001.jpg" },
+      { title: "Standing pose with a staff", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_04_2019_002.jpg", featured: true },
+      { title: "Standing study", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_02_2019_007.jpg" },
+      { title: "Long pose", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_02_2019_006.jpg" },
+      { title: "Quick ink pose", tags: ["Life drawing"], medium: "Conté and charcoal on kraft paper", year: "Berlin, 2019", img: WP + "2019/04/life_drawing_02_2019_004.jpg" },
+      { title: "Sketchbook 2016, page 1", tags: ["Sketchbook"], medium: "Pencil and wash", year: "2016\u201317", img: WP + "2017/01/sketch_book_2016_20170109_001.jpg" },
+      { title: "Sketchbook 2016, page 2", tags: ["Sketchbook"], medium: "Pencil and wash", year: "2016\u201317", img: WP + "2017/01/sketch_book_2016_20170109_002.jpg" },
+      { title: "Sketchbook 2016, page 3", tags: ["Sketchbook"], medium: "Pencil and wash", year: "2016\u201317", img: WP + "2017/01/sketch_book_2016_20170109_004.jpg" },
+      { title: "Sketchbook 2016, page 4", tags: ["Sketchbook"], medium: "Pencil and wash", year: "2016\u201317", img: WP + "2017/01/sketch_book_2016_20170109_005.jpg" },
+      { title: "Sketchbook 2016, page 5", tags: ["Sketchbook"], medium: "Pencil and wash", year: "2016\u201317", img: WP + "2017/01/sketch_book_2016_20170109_006.jpg" },
+      { title: "Sketchbook 2016, page 6", tags: ["Sketchbook"], medium: "Pencil and wash", year: "2016\u201317", img: WP + "2017/01/sketch_book_2016_20170109_007.jpg" },
+      { title: "Sketchbook 2016, page 7", tags: ["Sketchbook"], medium: "Pencil and wash", year: "2016\u201317", img: WP + "2017/01/sketch_book_2016_20170118_003.jpg" },
+      { title: "Sketchbook 2016, page 8", tags: ["Sketchbook"], medium: "Pencil and wash", year: "2016\u201317", img: WP + "2017/01/sketch_book_2016_20170118_008.jpg" }
     ]
   },
 
   /* Rough-to-ink slider on the Comics page. Drop two images of the SAME page in images/comics/
      (rough.jpg = blue pencil, ink.jpg = finished) and it comes alive. Until then it shows a demo. */
   compare: {
-    title: "From rough to ink",
-    note: "Drag the slider. Every page starts as a loose blue-pencil rough, then gets inked with brush and dip pen.",
-    before: "images/comics/rough.jpg",
-    after: "images/comics/ink.jpg"
+    title: "From rough to finished",
+    note: "Drag the slider. A character test: a loose rough first, then the finished painting over the top.",
+    beforeLabel: "Rough", afterLabel: "Finished",
+    before: WP + "2019/08/panda_002_rough.jpg",
+    after: WP + "2019/08/panda_002.jpg"
   },
 
   timeline: [

@@ -44,3 +44,21 @@ Extras: `featured: true` shows an item on the home page. Videos take a YouTube I
 - Real images (mostly from Instagram `@fstoptours`).
 - Check the video titles on the Animation page (matched by order from the old WordPress site).
 - Rough-to-ink slider needs two images of the same page (`images/comics/rough.jpg` and `ink.jpg`). Possible v0.3: custom domain, Stripe print sales, more pages as projects finish.
+
+## Instagram bridge (v0.3)
+
+A nightly GitHub Action (`.github/workflows/instagram.yml`) runs `scripts/instagram_sync.py`, which pulls flagged posts from Instagram into `data/insta.js` and `images/insta/`. The site merges them into Comics, Maps and Drawing automatically.
+
+**One-time setup (you do this, I never see the token):**
+1. Make `@fstoptours` a Professional (Creator) account in the Instagram app.
+2. At developers.facebook.com create an app, add "Instagram API with Instagram Login", add yourself as a tester, and generate a long-lived access token.
+3. In this repo: Settings > Secrets and variables > Actions > New secret named `INSTAGRAM_TOKEN`.
+4. Actions tab > "Sync Instagram" > Run workflow.
+
+**How you choose what goes on the site:** put `#site` plus `#comics`, `#maps` or `#drawing` in the caption. For drawings add `#ink`, `#lifedrawing` or `#sketchbook` to file them. With no tags at all it falls back to your 12 most-liked image posts. The token refreshes itself each night.
+
+Status: logic tested against mocked API data only, not yet against the live API.
+
+## Images
+
+Inktober, life drawing, sketchbook and the panda slider are currently linked from the old WordPress site (see `WP` in `data/works.js`). Keep that site online, or swap in local copies later.

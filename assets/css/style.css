@@ -262,3 +262,6 @@ main{animation:pagein .5s ease both}
   .cv{padding:0}.cv h2{break-after:avoid}.cv .cv-row,.cv li{break-inside:avoid}
   a{color:#000;text-decoration:none}
 }
+
+.btn.read{margin-top:1rem}
+.tag+.tag{margin-left:.3rem}

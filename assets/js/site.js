@@ -8,6 +8,11 @@
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   root.classList.add("js");
 
+  /* Instagram bridge: data/insta.js (written by the sync job) adds posts to each section */
+  if (window.INSTA) ["comics", "maps", "drawing"].forEach(function (k) {
+    (window.INSTA[k] || []).forEach(function (it) { if (W[k]) W[k].items.push(it); });
+  });
+
   var pages = [
     ["index.html", "Home"], ["comics.html", "Comics"], ["maps.html", "Maps"],
     ["animation.html", "Animation"], ["drawing.html", "Drawing"],
@@ -64,22 +69,24 @@
   }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  /* ---------- lightbox with prev / next / swipe ---------- */
+  /* ---------- lightbox with prev / next / swipe (also used as the comic reader) ---------- */
   var lb = el("div", "lb");
   lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Image viewer");
   lb.innerHTML = '<button class="x" aria-label="Close">\u00d7</button><button class="pv" aria-label="Previous">\u2039</button><button class="nx" aria-label="Next">\u203a</button><img alt=""><p></p>';
   document.body.appendChild(lb);
   var cur = 0, list = [], lastFocus = null;
   function frames() { return [].slice.call(document.querySelectorAll(".frame.ok")); }
+  function frameList() { return frames().map(function (f) { return { src: f.dataset.src, alt: f.dataset.alt, cap: f.dataset.cap }; }); }
   function show(i) {
-    list = frames(); if (!list.length) return;
+    if (!list.length) return;
     cur = (i + list.length) % list.length;
-    var f = list[cur];
-    var im = lb.querySelector("img"); im.src = f.dataset.src; im.alt = f.dataset.alt || "";
-    lb.querySelector("p").textContent = f.dataset.cap + (list.length > 1 ? "   (" + (cur + 1) + " / " + list.length + ")" : "");
+    var f = list[cur], im = lb.querySelector("img");
+    im.src = f.src; im.alt = f.alt || "";
+    lb.querySelector("p").textContent = f.cap + (list.length > 1 ? "   (" + (cur + 1) + " / " + list.length + ")" : "");
     lb.querySelector(".pv").style.display = lb.querySelector(".nx").style.display = list.length > 1 ? "" : "none";
   }
-  function openLb(f) { lastFocus = document.activeElement; lb.classList.add("on"); document.body.classList.add("noscroll"); show(frames().indexOf(f)); lb.querySelector(".x").focus(); }
+  function openList(l, i) { lastFocus = document.activeElement; list = l; lb.classList.add("on"); document.body.classList.add("noscroll"); show(i || 0); lb.querySelector(".x").focus(); }
+  function openLb(f) { var l = frameList(); openList(l, frames().indexOf(f)); }
   function closeLb() { lb.classList.remove("on"); document.body.classList.remove("noscroll"); if (lastFocus) lastFocus.focus(); }
   lb.addEventListener("click", function (e) {
     if (e.target.closest(".pv")) show(cur - 1); else if (e.target.closest(".nx")) show(cur + 1); else if (!e.target.closest("img")) closeLb();
@@ -91,6 +98,15 @@
     if (!lb.classList.contains("on")) return;
     if (e.key === "Escape") closeLb(); else if (e.key === "ArrowRight") show(cur + 1); else if (e.key === "ArrowLeft") show(cur - 1);
   });
+  function readerBtn(it) {
+    if (!it.pages || !it.pages.length) return null;
+    var b = el("button", "btn read", "Read all " + it.pages.length + " pages \u2192"); b.type = "button";
+    b.addEventListener("click", function () {
+      openList(it.pages.map(function (p, i) { return { src: p, alt: it.title + ", page " + (i + 1), cap: it.title + " \u00b7 page " + (i + 1) }; }), 0);
+    });
+    return b;
+  }
+  function warnTag(it) { return it.warn ? ' <span class="tag">' + esc(it.warn) + "</span>" : ""; }
 
   /* ---------- a framed image with graceful placeholder ---------- */
   function mkFrame(it, cls) {
@@ -120,14 +136,17 @@
     var f = el("figure", "tile rv");
     if (it.tags) f.dataset.tags = it.tags.join("|");
     f.appendChild(mkFrame(it));
-    f.appendChild(el("figcaption", null, caption(it)));
+    var fc = el("figcaption", null, caption(it) + warnTag(it)); var rb = readerBtn(it); if (rb) { rb.style.marginTop = ".7rem"; fc.appendChild(rb); }
+    f.appendChild(fc);
     return f;
   }
   function row(it, i) {
     var r = el("article", "row rv" + (i % 2 ? " flip" : ""));
     r.appendChild(mkFrame(it, "half"));
-    r.appendChild(el("div", "txt", '<span class="num">' + pad(i + 1) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
-      esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : "")));
+    var tx2 = el("div", "txt", '<span class="num">' + pad(i + 1) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
+      esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + warnTag(it) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : ""));
+    var rb = readerBtn(it); if (rb) tx2.appendChild(rb);
+    r.appendChild(tx2);
     return r;
   }
 
@@ -176,7 +195,7 @@
   if (cmpBox && W.compare) {
     var C = W.compare;
     cmpBox.innerHTML = '<div class="cmp-head"><p class="kicker">Process</p><h2>' + esc(C.title) + '</h2><p class="intro">' + esc(C.note) + "</p></div>" +
-      '<div class="cmp" style="--pos:50%"><div class="layer after"><span class="lab r">Ink</span></div><div class="layer before"><span class="lab l">Rough</span></div>' +
+      '<div class="cmp" style="--pos:50%"><div class="layer after"><span class="lab r">' + esc(C.afterLabel || "Ink") + '</span></div><div class="layer before"><span class="lab l">' + esc(C.beforeLabel || "Rough") + '</span></div>' +
       '<div class="knob" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the rough and the inked page"></div>';
     var cmp = cmpBox.querySelector(".cmp");
     [["after", C.after], ["before", C.before]].forEach(function (p) {

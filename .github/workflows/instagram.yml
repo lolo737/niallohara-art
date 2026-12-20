@@ -1,0 +1,23 @@
+name: Sync Instagram
+on:
+  schedule: [{cron: "17 4 * * *"}]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow
+      - run: python scripts/instagram_sync.py
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      - name: Commit changes
+        run: |
+          git config user.name "instagram-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data/insta.js images/insta
+          git diff --cached --quiet || git commit -m "Sync Instagram" && git push
