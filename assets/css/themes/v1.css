@@ -1,3 +1,9 @@
+@font-face{font-family:"Orbitron";src:url(../../fonts/orbitron-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Orbitron";src:url(../../fonts/orbitron-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Orbitron";src:url(../../fonts/orbitron-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Rajdhani";src:url(../../fonts/rajdhani-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Rajdhani";src:url(../../fonts/rajdhani-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Rajdhani";src:url(../../fonts/rajdhani-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Nova Square";src:url(../../fonts/NovaSquare-Regular.ttf);font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Regular.ttf);font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url(../../fonts/FiraSans-Italic.ttf);font-weight:400;font-style:italic;font-display:swap}
@@ -10,8 +16,8 @@
 html[data-version="v1"]{
   --paper:#06070d;--paper-2:#0d1120;--ink:#e6f1ff;--ink-soft:#8fa3c2;--line:#1b2744;
   --red:#ff2bd6;--cyan:#00e5ff;--amber:#ffb000;--sea:#00e5ff;
-  --serif:"Fira Sans",system-ui,sans-serif;
-  --sans:"Nova Square","Fira Sans",system-ui,sans-serif;
+  --serif:"Rajdhani","Fira Sans",system-ui,sans-serif;
+  --sans:"Rajdhani","Nova Square","Fira Sans",system-ui,sans-serif;
   --head:"Anton",Impact,"Arial Narrow Bold","Haettenschweiler",sans-serif;
   --now-link:var(--cyan);--btn-solid-ink:#06070d;color-scheme:dark}
 html[data-version="v1"] body{
@@ -21,7 +27,7 @@ html[data-version="v1"] body{
     radial-gradient(1200px 600px at 80% -10%,rgba(255,43,214,.13),transparent 60%),
     radial-gradient(900px 500px at 0% 20%,rgba(0,229,255,.10),transparent 60%),
     var(--paper);
-  font-size:1.08rem;letter-spacing:0}
+  font-size:1.2rem;font-weight:500;letter-spacing:.01em}
 html[data-version="v1"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.35}
 html[data-version="v1"] a{color:var(--cyan)}
@@ -66,3 +72,8 @@ html[data-version="v1"] footer.site{border-top:1px solid var(--cyan);color:var(-
 html[data-version="v1"] form.mail select,html[data-version="v1"] form.mail textarea{background:var(--paper-2);color:var(--ink);border-color:var(--cyan)}
 html[data-version="v1"] .teach-tiles .tph{border-color:var(--cyan);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(0,229,255,.06) 9px 10px)}
 @media (prefers-reduced-motion:reduce){html[data-version="v1"] h1{animation:none}}
+
+html[data-version="v1"] .brand,html[data-version="v1"] h2{font-family:"Orbitron",var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+html[data-version="v1"] .brand{font-size:1.05rem}
+html[data-version="v1"] h2{font-size:clamp(1.4rem,2.8vw,2rem)}
+html[data-version="v1"] .btn,html[data-version="v1"] nav.main{font-family:"Orbitron",var(--sans);font-weight:500;font-size:.72rem}
