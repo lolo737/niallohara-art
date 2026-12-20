@@ -15,6 +15,6 @@ html[data-version="v4"] .btn{border-color:var(--ink);color:var(--ink)}
 html[data-version="v4"] .btn:hover{background:var(--ink);color:var(--paper)}
 html[data-version="v4"] .frame,html[data-version="v4"] .chart-tiles .ct,html[data-version="v4"] .hero-img img{box-shadow:0 14px 34px -14px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
 html[data-version="v4"] .now{background:var(--paper-2);border:1px solid var(--line)}
-html[data-version="v4"] form.mail select,html[data-version="v4"] form.mail textarea{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
+html[data-version="v4"] form.mail select,html[data-version="v4"] form.mail textarea,html[data-version="v4"] form.mail input:not([type=hidden]):not([type=checkbox]){background:var(--paper-2);color:var(--ink);border-color:var(--line)}
 html[data-version="v4"] .hero [data-rose]{opacity:.6}
 html[data-version="v4"] .hero [data-rose] .rose{filter:invert(1) hue-rotate(180deg) blur(.5px)}

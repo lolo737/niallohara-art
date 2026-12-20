@@ -43,7 +43,7 @@ html[data-family="studio"] .tag{border-radius:999px}
 html[data-family="studio"] section.block{border-top:1px solid var(--line)}
 html[data-family="studio"] .now{background:var(--ink);border-radius:18px}
 html[data-family="studio"] footer.site{border-top:1px solid var(--line)}
-html[data-family="studio"] form.mail select,html[data-family="studio"] form.mail textarea{border-radius:10px;border-color:var(--line);background:var(--paper-2)}
+html[data-family="studio"] form.mail select,html[data-family="studio"] form.mail textarea,html[data-family="studio"] form.mail input:not([type=hidden]):not([type=checkbox]){border-radius:10px;border-color:var(--line);background:var(--paper-2)}
 html[data-family="studio"] .teach-tiles .tph{border-radius:14px;border-color:var(--line);background:var(--paper-2)}
 html[data-family="studio"] .hero [data-rose]{opacity:.7}
 html[data-family="studio"] .hero [data-rose] .rose{filter:contrast(1.3) saturate(1.1)}

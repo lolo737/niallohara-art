@@ -97,8 +97,8 @@ ul.plain li span{font-family:var(--sans);font-size:.85rem;color:var(--ink-soft)}
 
 /* contact */
 form.mail{display:grid;gap:1rem;max-width:520px}
-form.mail label{font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-form.mail select,form.mail textarea{width:100%;font:inherit;font-size:1rem;padding:.75rem;border:2px solid var(--ink);background:#fff;color:var(--ink);margin-top:.35rem}
+form.mail label{display:block;font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+form.mail select,form.mail textarea,form.mail input:not([type=hidden]):not([type=checkbox]){width:100%;font:inherit;font-size:1rem;padding:.75rem;border:2px solid var(--ink);background:#fff;color:var(--ink);margin-top:.35rem}
 form.mail textarea{min-height:140px}
 
 /* footer */
@@ -395,3 +395,13 @@ main{animation:pagein .5s ease both}
 .teach-tiles .tph{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--line,#c9c2b0);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(0,0,0,.035) 9px 10px);color:var(--ink-soft);font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:.5rem}
 .teach-tiles .tph.p{aspect-ratio:3/4}
 .teach-tiles .tph.l{aspect-ratio:4/3}
+
+/* close buttons: a drawn cross on a solid disc, readable on dark and on the white text panel (no font glyph needed) */
+.cd .x,.lb .x{width:2.7rem;height:2.7rem;border-radius:50%;background:#14213d;color:transparent;font-size:0;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);padding:0;display:block}
+.cd .x{top:.9rem;right:1.2rem}
+.lb .x{top:1rem;right:1.2rem}
+.cd .x::before,.cd .x::after,.lb .x::before,.lb .x::after{content:"";position:absolute;left:50%;top:50%;width:1.2rem;height:2px;background:#fff;border-radius:2px}
+.cd .x::before,.lb .x::before{transform:translate(-50%,-50%) rotate(45deg)}
+.cd .x::after,.lb .x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.cd .x:hover,.lb .x:hover{background:var(--red)}
+.cd .pv,.cd .nx{background:#14213d;border:2px solid #fff;border-radius:50%;width:2.9rem;height:2.9rem;font-size:1.8rem;line-height:1;padding:0 0 .2rem;box-shadow:0 2px 10px rgba(0,0,0,.45)}

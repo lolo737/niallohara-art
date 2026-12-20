@@ -69,7 +69,7 @@ html[data-version="v1"] .tag{border-color:var(--amber);color:var(--amber)}
 html[data-version="v1"] section.block{border-top:1px solid var(--line)}
 html[data-version="v1"] .now{background:var(--paper-2);border:1px solid var(--amber);box-shadow:0 0 24px rgba(255,176,0,.15)}
 html[data-version="v1"] footer.site{border-top:1px solid var(--cyan);color:var(--ink-soft)}
-html[data-version="v1"] form.mail select,html[data-version="v1"] form.mail textarea{background:var(--paper-2);color:var(--ink);border-color:var(--cyan)}
+html[data-version="v1"] form.mail select,html[data-version="v1"] form.mail textarea,html[data-version="v1"] form.mail input:not([type=hidden]):not([type=checkbox]){background:var(--paper-2);color:var(--ink);border-color:var(--cyan)}
 html[data-version="v1"] .teach-tiles .tph{border-color:var(--cyan);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(0,229,255,.06) 9px 10px)}
 @media (prefers-reduced-motion:reduce){html[data-version="v1"] h1{animation:none}}
 
