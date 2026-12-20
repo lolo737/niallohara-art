@@ -111,18 +111,19 @@
     if (!lb.classList.contains("on")) return;
     if (e.key === "Escape") closeLb(); else if (e.key === "ArrowRight") show(cur + 1); else if (e.key === "ArrowLeft") show(cur - 1);
   });
+  function openSeries(it) {
+    openList(it.pages.map(function (p, i) { return { src: p, alt: it.title + ", page " + (i + 1), cap: it.title + " \u00b7 page " + (i + 1) }; }), 0);
+  }
   function readerBtn(it) {
     if (!it.pages || !it.pages.length) return null;
     var b = el("button", "btn read", "Read all " + it.pages.length + " pages \u2192"); b.type = "button";
-    b.addEventListener("click", function () {
-      openList(it.pages.map(function (p, i) { return { src: p, alt: it.title + ", page " + (i + 1), cap: it.title + " \u00b7 page " + (i + 1) }; }), 0);
-    });
+    b.addEventListener("click", function () { openSeries(it); });
     return b;
   }
   function warnTag(it) { return it.warn ? ' <span class="tag">' + esc(it.warn) + "</span>" : ""; }
 
   /* ---------- a framed image with graceful placeholder ---------- */
-  function mkFrame(it, cls) {
+  function mkFrame(it, cls, onOpen) {
     var frame = el("div", "frame" + (cls ? " " + cls : ""));
     var img = new Image();
     var alt = it.title + (it.medium ? " (" + it.medium + ")" : "");
@@ -132,8 +133,10 @@
       frame.dataset.src = it.img; frame.dataset.alt = alt;
       frame.dataset.cap = [it.title, it.medium, it.year].filter(Boolean).join(" \u00b7 ");
       frame.tabIndex = 0; frame.setAttribute("role", "button"); frame.setAttribute("aria-label", "View larger: " + it.title);
-      frame.addEventListener("click", function () { openLb(frame); });
-      frame.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(frame); } });
+      var go = onOpen || function () { openLb(frame); };
+      if (onOpen) frame.setAttribute("aria-label", "Read " + it.title + " (" + it.pages.length + " pages)");
+      frame.addEventListener("click", go);
+      frame.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     };
     img.onerror = function () { img.remove(); frame.appendChild(el("div", "ph", "<b>" + esc(it.title) + "</b><small>image coming soon</small>")); };
     img.src = it.img;
@@ -175,7 +178,7 @@
   }
   function row(it, i) {
     var r = el("article", "row rv" + (i % 2 ? " flip" : ""));
-    r.appendChild(mkFrame(it, "half"));
+    r.appendChild(mkFrame(it, "half", it.pages && it.pages.length ? function () { openSeries(it); } : null));
     var tx2 = el("div", "txt", '<span class="num">' + pad(i + 1) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
       esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + warnTag(it) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : ""));
     var rb = readerBtn(it); if (rb) tx2.appendChild(rb);
