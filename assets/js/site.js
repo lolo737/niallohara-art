@@ -189,7 +189,7 @@
         var it = r.it, t = viewBtn("ct" + (it.wide ? " wide" : ""), it, r.k, "");
         var im = document.createElement("img"); im.src = it.img; im.alt = it.title; im.loading = "lazy";
         var f = el("span", "tp"); f.appendChild(im); t.appendChild(f);
-        t.appendChild(el("span", "cap", "<b>" + esc(it.title) + "</b><i>" + esc(it.price || "") + "</i>"));
+        t.title = it.title;
         rowEl.appendChild(t);
       });
       grid.appendChild(rowEl);
