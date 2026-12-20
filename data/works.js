@@ -28,8 +28,9 @@ window.WORKS = {
     intro: "Drawn in A3 hardback sketchbooks: blue-pencil roughs, then brush and dip-pen inks. Mostly stories about people being daft in the face of something much bigger than them.",
     layout: "cascade",
     items: [
-      { title: "The Coming Plague and What Not to Do Next Time", medium: "Graphic novel · in progress · c. 60 pages", year: "2026–",
-        img: "images/comics/plague-cover.jpg", featured: true,
+      { title: "The Coming Plague and What Not to Do Next Time", medium: "Graphic novel · in progress · c. 60 pages · pencil roughs shown", year: "2026–",
+        img: "images/comics/plague-rough-02.jpg", featured: true,
+        pages: ["02","04","06","08","10"].map(function (n) { return "images/comics/plague-rough-" + n + ".jpg"; }),
         note: "Society as the protagonist, set mostly in Berlin, Dublin and Asia: a critique of how decisions were made in the last pandemic, and a sketch of what not to repeat." },
       { title: "Astro Cat", medium: "Short comic · finished · 11 pages", year: "",
         img: "images/comics/astro-cat-01.jpg", featured: true,
