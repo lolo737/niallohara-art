@@ -132,10 +132,18 @@
       '<div class="m">' + esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</div>" +
       (it.note ? '<p class="n">' + esc(it.note) + "</p>" : "");
   }
-  function tile(it) {
-    var f = el("figure", "tile rv");
+  /* compact = uniform caption (title, one line of detail) so rows always line up.
+     Notes, reader buttons and tags live on the full pages, not on the home page. */
+  function tile(it, compact) {
+    var f = el("figure", "tile rv" + (compact ? " compact" : ""));
     if (it.tags) f.dataset.tags = it.tags.join("|");
-    f.appendChild(mkFrame(it));
+    var fr = mkFrame(it);
+    if (compact && it.warn) fr.appendChild(el("span", "tag", esc(it.warn)));
+    f.appendChild(fr);
+    if (compact) {
+      f.appendChild(el("figcaption", null, '<div class="t">' + esc(it.title) + '</div><div class="m">' + esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</div>"));
+      return f;
+    }
     var fc = el("figcaption", null, caption(it) + warnTag(it)); var rb = readerBtn(it); if (rb) { rb.style.marginTop = ".7rem"; fc.appendChild(rb); }
     f.appendChild(fc);
     return f;
@@ -259,7 +267,7 @@
   var feat = document.querySelector("[data-featured]");
   if (feat) {
     feat.className = "gallery";
-    ["comics", "maps", "drawing"].forEach(function (k) { W[k].items.forEach(function (it) { if (it.featured) feat.appendChild(tile(it)); }); });
+    ["comics", "maps", "drawing"].forEach(function (k) { W[k].items.forEach(function (it) { if (it.featured) feat.appendChild(tile(it, true)); }); });
   }
 
   /* ---------- rough -> ink slider ---------- */
