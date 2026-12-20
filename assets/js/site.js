@@ -234,62 +234,71 @@
   var tl = document.querySelector("[data-timeline]");
   if (tl) tl.innerHTML = W.timeline.map(function (t) { return '<li class="rv"><span class="y">' + esc(t.y) + "</span><span>" + esc(t.t) + "</span></li>"; }).join("");
 
-  /* ---------- compass rose (hero): hand-inked, wobbly, faded, like the chart room maps ---------- */
+  /* ---------- compass rose (hero): hand-inked, faded, filled with old map ---------- */
   var rs = document.querySelector("[data-rose]");
   if (rs) {
-    var seed = 7;
+    var seed = 11;
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     function j(n) { return (rnd() - .5) * n; }
     function P(x, y) { return x.toFixed(1) + " " + y.toFixed(1); }
-    // a circle drawn by hand: radius drifts, and the pen overshoots where it started
+    function pol(r, deg) { var a = deg * Math.PI / 180; return [Math.sin(a) * r, -Math.cos(a) * r]; }
     function wcircle(r, sw, op, dash) {
-      var n = 48, st = rnd() * 6.28, d = "", ph = rnd() * 6.28, amp = r * .012;
+      var n = 56, st = rnd() * 6.28, d = "", ph = rnd() * 6.28, amp = r * .01;
       for (var i = 0; i <= n + 2; i++) {
-        var t = st + i / n * 6.2832, rr = r + Math.sin(t * 3 + ph) * amp + j(r * .006);
+        var t = st + i / n * 6.2832, rr = r + Math.sin(t * 3 + ph) * amp + j(r * .005);
         d += (i ? "L" : "M") + P(Math.cos(t) * rr, Math.sin(t) * rr);
       }
       return '<path d="' + d + '" stroke-width="' + sw + '" opacity="' + op + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + ' stroke-linejoin="round"/>';
     }
-    // a line that wanders a little
-    function wline(x1, y1, x2, y2, sw, op) {
-      var mx = (x1 + x2) / 2 + j(3), my = (y1 + y2) / 2 + j(3);
-      return '<path d="M' + P(x1 + j(1.5), y1 + j(1.5)) + " Q" + P(mx, my) + " " + P(x2 + j(1.5), y2 + j(1.5)) + '" stroke-width="' + sw + '" opacity="' + op + '"/>';
+    function poly(pts, fill, sw, op, extra) {
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + P(p[0] + j(1.6), p[1] + j(1.6)); }).join("") + "Z";
+      return '<path d="' + d + '" stroke-width="' + sw + '" opacity="' + op + '"' + (fill ? ' fill="' + fill + '"' : "") + (extra || "") + ' stroke-linejoin="round"/>';
     }
-    function poly(pts, fill, sw, op) {
-      var d = pts.map(function (p, i) { return (i ? "L" : "M") + P(p[0] + j(2.5), p[1] + j(2.5)); }).join("") + "Z";
-      return '<path d="' + d + '" stroke-width="' + sw + '" opacity="' + op + '"' + (fill ? ' fill="currentColor" fill-opacity="' + fill + '"' : "") + ' stroke-linejoin="round"/>';
-    }
-    var g = '<svg class="rose" viewBox="-210 -210 420 420" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">' +
-      '<defs><filter id="inkf" x="-10%" y="-10%" width="120%" height="120%">' +
-      '<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="n" scale="5"/><feGaussianBlur stdDeviation=".7"/></filter>' +
-      '<filter id="fade"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="g"/>' +
-      '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.45" result="m"/>' +
-      '<feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>' +
+    var MAP = "url(#mapfill)", g = '<svg class="rose" viewBox="-230 -240 460 480" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">' +
+      '<defs><pattern id="mapfill" patternUnits="userSpaceOnUse" x="-230" y="-240" width="460" height="460"><image href="images/maps/south-coast-metal-ships.jpg" x="-120" y="-30" width="760" height="537" preserveAspectRatio="xMidYMid slice" opacity=".9"/></pattern>' +
+      '<filter id="inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/><feGaussianBlur stdDeviation=".6"/></filter>' +
+      '<filter id="fade"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.4" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>' +
       '<g filter="url(#fade)"><g filter="url(#inkf)">';
-    g += wcircle(190, 1.4, .9) + wcircle(188, .7, .5) + wcircle(172, 1, .8) + wcircle(118, .9, .6, "5 4") + wcircle(98, 1.1, .7);
-    for (var d0 = 0; d0 < 360; d0 += 5) {
-      if (rnd() < .12) continue; // the odd tick missed
-      var big = d0 % 45 === 0, r1 = 172, r2 = big ? 195 : (d0 % 15 === 0 ? 185 : 179), rad = d0 * Math.PI / 180;
-      g += wline(Math.sin(rad) * r1, -Math.cos(rad) * r1, Math.sin(rad) * r2, -Math.cos(rad) * r2, big ? 1.6 : .8, .8);
+    // rings
+    g += wcircle(150, 2.2, .9) + wcircle(145, .9, .7) + wcircle(130, 1, .7) + wcircle(112, 1.2, .8) + wcircle(94, 1, .6, "3 3");
+    // teeth between the rings
+    for (var t = 0; t < 360; t += 7.5) {
+      var p1 = pol(112, t - 2.2), p2 = pol(112, t + 2.2), p3 = pol(129, t);
+      g += poly([p1, p2, p3], t % 15 ? "none" : "currentColor", .6, .65, t % 15 ? "" : ' fill-opacity=".3"');
     }
-    // rhumb lines, faint, crossing behind everything
-    for (var k = 0; k < 16; k++) {
-      var an = k * 22.5 * Math.PI / 180;
-      g += wline(Math.sin(an) * 98, -Math.cos(an) * 98, Math.sin(an) * 172, -Math.cos(an) * 172, .5, .35);
+    // dots outside the ring
+    for (var dd = 0; dd < 360; dd += 15) {
+      if (dd % 45 === 0) continue;
+      var q = pol(172, dd);
+      g += '<circle cx="' + (q[0] + j(1.5)).toFixed(1) + '" cy="' + (q[1] + j(1.5)).toFixed(1) + '" r="' + (2.6 + rnd()).toFixed(1) + '" fill="currentColor" stroke="none" opacity=".75"/>';
     }
-    // main four points, half shaded the way an engraver does it
-    g += poly([[0, -168], [17, -17], [168, 0], [17, 17], [0, 168], [-17, 17], [-168, 0], [-17, -17]], .1, 1.3, .9);
-    g += poly([[0, -168], [17, -17], [0, 0]], .28, .6, .6) + poly([[168, 0], [17, 17], [0, 0]], .28, .6, .6) +
-         poly([[0, 168], [-17, 17], [0, 0]], .28, .6, .6) + poly([[-168, 0], [-17, -17], [0, 0]], .28, .6, .6);
-    var dg = 118, dd = dg * .7071;
-    g += poly([[dd, -dd], [10, -10], [-dd, -dd], [-10, -10], [-dd, dd], [-10, 10], [dd, dd], [10, 10]], .05, .9, .7);
-    g += wcircle(7, 1, .8);
-    // north: red, but not tidy
-    g += poly([[0, -190], [9, -150], [0, -160], [-9, -150]], .0, 0, 0).replace('opacity="0"', 'opacity="0"');
-    g += '<path d="M' + P(0 + j(1), -192) + " L" + P(9 + j(2), -150) + " L" + P(0, -160 + j(2)) + " L" + P(-9 + j(2), -150) + 'Z" fill="#cf3f2e" fill-opacity=".85" stroke="#cf3f2e" stroke-width=".8"/>';
-    // an N, drawn with a shaky pen
-    g += '<path d="M-6 -207 L-6 -197 L6 -207 L6 -197" stroke-width="1.5" opacity=".8" fill="none"/>';
+    // diagonal rays, drawn as thin spikes
+    [45, 135, 225, 315].forEach(function (a2) {
+      var i0 = pol(152, a2), i1 = pol(212, a2), l = pol(5, a2 + 90), r2 = pol(5, a2 - 90);
+      g += poly([[i0[0] + l[0], i0[1] + l[1]], i1, [i0[0] + r2[0], i0[1] + r2[1]]], MAP, .8, .8);
+    });
+    // minor 8-point star inside the rings
+    [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].forEach(function (a3) {
+      var tp = pol(100, a3), l2 = pol(10, a3 + 90), r3 = pol(10, a3 - 90);
+      g += poly([[l2[0], l2[1]], tp, [r3[0], r3[1]]], MAP, .7, .6);
+    });
+    [45, 135, 225, 315].forEach(function (a4) {
+      var tp = pol(118, a4), l3 = pol(16, a4 + 90), r4 = pol(16, a4 - 90);
+      g += poly([l3, tp, r4], MAP, 1, .8);
+    });
+    // main star, each point split in two halves (one lit, one shaded)
+    [0, 90, 180, 270].forEach(function (a5) {
+      var tp = pol(196, a5), L = pol(22, a5 - 90 + 0), R = pol(22, a5 + 90), m = pol(34, a5 + 45);
+      var c = pol(24, a5 - 45), c2 = pol(24, a5 + 45);
+      g += poly([tp, c, [0, 0]], MAP, 1.1, .9);
+      g += poly([tp, c2, [0, 0]], "currentColor", .8, .8, ' fill-opacity=".22"');
+    });
+    // centre
+    g += '<circle r="30" fill="#f2eee3" stroke-width="1.6" opacity=".9"/>' + wcircle(24, 1.2, .8) + wcircle(30, 1.6, .85);
+    // N and S in script
+    g += '<text x="0" y="-206" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-style="italic" font-size="52" fill="currentColor" stroke="none" opacity=".85">N</text>';
+    g += '<text x="0" y="228" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-style="italic" font-size="44" fill="currentColor" stroke="none" opacity=".8">S</text>';
+    g += '<path d="M' + P(0, -196) + " L" + P(5, -150) + " L" + P(-5, -150) + 'Z" fill="#cf3f2e" fill-opacity=".8" stroke="none"/>';
     g += '</g></g></svg>';
     rs.innerHTML = g; rose = rs.querySelector(".rose");
   }

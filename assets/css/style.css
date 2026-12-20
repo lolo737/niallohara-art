@@ -153,8 +153,8 @@ nav.main{align-items:center}
 /* hero */
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:2}
-.hero [data-rose]{position:absolute;right:-8%;top:-6%;width:min(62vw,720px);color:var(--ink);opacity:.34;z-index:1;pointer-events:none}
-.rose{width:100%;height:auto;animation:spin 260s linear infinite;will-change:transform}
+.hero [data-rose]{position:absolute;right:-3%;top:5%;width:min(48vw,580px);color:var(--ink);opacity:.34;z-index:1;pointer-events:none}
+.rose{width:100%;height:auto;will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero h1 .ln{display:block;overflow:hidden}
 .hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
