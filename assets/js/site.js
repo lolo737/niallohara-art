@@ -364,7 +364,7 @@
         if (d && d.success) { form.reset(); note.textContent = "Thanks, message sent. I\u2019ll reply soon."; }
         else throw new Error("fail");
       })
-      .catch(function () { note.innerHTML = 'Sorry, that didn\u2019t send. Please email <a href="mailto:' + S.email + '">' + S.email + "</a> instead."; })
+      .catch(function () { note.innerHTML = 'Sorry, that didn\u2019t send. Please email <a href="mailto:ohara.niall@gmail.com">ohara.niall@gmail.com</a> instead.'; })
       .then(function () { btn.disabled = false; });
   });
 
