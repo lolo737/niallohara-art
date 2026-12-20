@@ -32,6 +32,10 @@ window.WORKS = {
         img: "images/comics/plague-rough-02.jpg", featured: true,
         pages: ["02","04","06","08","10"].map(function (n) { return "images/comics/plague-rough-" + n + ".jpg"; }),
         note: "Society as the protagonist, set mostly in Berlin, Dublin and Asia: a critique of how decisions were made in the last pandemic, and a sketch of what not to repeat." },
+      { title: "Carmin", medium: "Comic pages · in progress · 6 pages shown", year: "",
+        img: "images/comics/carmin-01.jpg",
+        pages: ["01","02","03","05","06","07"].map(function (n) { return "images/comics/carmin-" + n + ".jpg"; }),
+        note: "Pencil, red line and ink wash. Speech bubbles are still empty: these are pages in progress." },
       { title: "Astro Cat", medium: "Short comic · finished · 11 pages", year: "",
         img: "images/comics/astro-cat-01.jpg", featured: true,
         pages: ["01","02","03","04","05","06","07","08","09","10","11"].map(function (n) { return "images/comics/astro-cat-" + n + ".jpg"; }),
@@ -61,6 +65,9 @@ window.WORKS = {
     layout: "grid",
     filters: true,
     items: [
+      { title: "Volcano coast", tags: ["Ink"], medium: "Pencil, ink and watercolour", year: "Comic page", img: "images/drawing/volcano-coast.jpg", featured: true },
+      { title: "Night forest encounter", tags: ["Ink"], medium: "Ink wash and red pencil", year: "", img: "images/drawing/night-forest.jpg" },
+      { title: "Monday 9am, 3rd Millennium", tags: ["Ink"], medium: "Ink wash and red pencil", year: "", img: "images/drawing/monday-9am.jpg" },
       { title: "Moon fairy", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_033.jpg", featured: true },
       { title: "Wolf in the pines", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_034.jpg" },
       { title: "Summoning circle", tags: ["Ink"], medium: "Ink and watercolour", year: "Inktober 2024", img: WP + "2019/04/img_035.jpg", featured: true },
@@ -108,6 +115,16 @@ window.WORKS = {
 
   /* Animation: videos are YouTube IDs (the bit after /embed/ or ?v=).
      Titles were matched to the old WordPress page in order. CHECK them. */
+  layouts: {
+    layout: "grid",
+    items: [
+      { title: "Snowbound town square", medium: "Layout, pencil", year: "", img: "images/animation/snowbound-square-layout.jpg", featured: true },
+      { title: "Cave workshop interior", medium: "Background layout, pencil", year: "", img: "images/animation/cave-workshop-bg.jpg" },
+      { title: "Studio sofa under lights", medium: "Layout · MoorHuhn TV spot \u00a9 Phenomedia AG", year: "", img: "images/animation/moorhuhn-studio-layout.jpg" },
+      { title: "Moorhuhn news room", medium: "Colour · MoorHuhn TV spot \u00a9 Phenomedia AG", year: "", img: "images/animation/moorhuhn-newsroom-colour.jpg" },
+      { title: "Doktor Moorhuhn set", medium: "Layout · MoorHuhn TV spot \u00a9 Phenomedia AG", year: "", img: "images/animation/moorhuhn-doktor-set-layout.jpg" }
+    ]
+  },
   videos: [
     { id: "975FvqZ4n4A", title: "Storyboard animatic", note: "Storyboards for Rothkirch Cartoon-Film's Laura's Christmas Star" },
     { id: "sLUEqIalPuM", title: "Laura's Christmas Star: trailer", note: "" },
