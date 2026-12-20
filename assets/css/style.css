@@ -348,3 +348,19 @@ main{animation:pagein .5s ease both}
 .hero-buy p{font-family:"IM Fell English",Georgia,serif;font-size:1.15rem}
 .hero-buy .method{font-style:italic;color:var(--ink-soft)}
 .hero-buy .buy{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1.2rem}
+
+/* maps v3: big hero, even tile rows */
+.charts .hero-head{max-width:920px;margin:0 auto 1.2rem;text-align:left}
+.charts .hero-head h2{font-family:"IM Fell French Canon",Georgia,serif;font-weight:400;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.1;margin:0 0 .4rem}
+.charts .hero-head .m{font-family:"IM Fell English SC","IM Fell English",serif;letter-spacing:.08em;color:var(--ink-soft);margin:0}
+.charts .hero-img{max-width:920px;margin:0 auto}
+.charts .hero-img img{max-width:100%;max-height:none;width:100%}
+.charts .hero-buy{max-width:920px}
+.chart-tiles{display:block}
+.chart-tiles .chart-row{display:grid;gap:1.4rem;margin:0 0 1.8rem;align-items:start}
+.chart-tiles .tp,.chart-tiles .ct.wide .tp{aspect-ratio:auto;background:none;box-shadow:none}
+.chart-tiles .ct.wide .tp{aspect-ratio:auto}
+.chart-tiles .tp img{height:auto;object-fit:contain;box-shadow:0 12px 20px -14px rgba(0,0,0,.6)}
+@media(max-width:700px){.chart-tiles .chart-row{grid-template-columns:1fr 1fr!important}.chart-tiles .chart-row .ct.wide{grid-column:1 / -1}}
+.chart-tiles .ct.wide{grid-column:auto}
+.chart-tiles .ct{min-width:0}

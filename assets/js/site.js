@@ -165,10 +165,10 @@
     }
     var hi = c.hero || 0, hero = items[hi];
     var hs = el("section", "chart-hero");
+    hs.appendChild(el("div", "hero-head", '<h2>' + esc(hero.title) + '</h2><p class="m">' + esc([hero.medium, hero.year].filter(Boolean).join(" \u00b7 ")) + '</p>'));
     var hb = viewBtn("hero-img", hero, hi, ""); var him = document.createElement("img"); him.src = hero.img; him.alt = hero.title; hb.appendChild(him);
     hs.appendChild(hb);
-    var hbuy = el("div", "hero-buy", '<h2>' + esc(hero.title) + '</h2><p class="m">' + esc([hero.medium, hero.year].filter(Boolean).join(" \u00b7 ")) + '</p>' +
-      (hero.note ? '<p>' + esc(hero.note) + '</p>' : '') +
+    var hbuy = el("div", "hero-buy", (hero.note ? '<p>' + esc(hero.note) + '</p>' : '') +
       (c.method ? '<p class="method">' + esc(c.method) + '</p>' : '') +
       (hero.buy ? '<div class="buy"><p class="price"><b>' + esc(hero.price || "") + '</b><span>A2 print, 420 \u00d7 594 mm, unframed</span></p><a class="btn solid" href="' + esc(hero.buy) + '" rel="noopener" target="_blank">Buy this print \u2192</a><p class="fine">Secure payment by Stripe. Delivery in Ireland only.</p></div>' : ''));
     hs.appendChild(hbuy);
@@ -176,14 +176,24 @@
     if (c.sale) {
       wrap.appendChild(el("section", "chart-sale", "<h2>" + esc(c.sale.title) + "</h2><p>" + esc(c.sale.text) + '</p><p class="price"><b>' + esc(c.sale.price) + "</b><span>" + esc(c.sale.unit || "") + '</span></p><p class="fine">' + esc(c.sale.fine || "") + "</p>"));
     }
+    var rest = []; items.forEach(function (it, k) { if (k !== hi) rest.push({ it: it, k: k }); });
+    var Ls = rest.filter(function (r) { return r.it.wide; }), Ps = rest.filter(function (r) { return !r.it.wide; });
+    /* reading order: landscape, portrait, portrait / portrait, portrait, landscape */
+    var order = [Ls[0], Ps[0], Ps[1], Ps[2], Ps[3], Ls[1]].filter(Boolean);
+    Ls.slice(2).concat(Ps.slice(4)).forEach(function (r) { order.push(r); });
     var grid = el("div", "chart-tiles");
-    items.forEach(function (it, k) {
-      var t = viewBtn("ct" + (it.wide ? " wide" : ""), it, k, "");
-      var im = document.createElement("img"); im.src = it.img; im.alt = it.title; im.loading = "lazy";
-      var f = el("span", "tp"); f.appendChild(im); t.appendChild(f);
-      t.appendChild(el("span", "cap", "<b>" + esc(it.title) + "</b><i>" + esc(it.price || "") + "</i>"));
-      grid.appendChild(t);
-    });
+    for (var g = 0; g < order.length; g += 3) {
+      var rowItems = order.slice(g, g + 3), rowEl = el("div", "chart-row");
+      rowEl.style.gridTemplateColumns = rowItems.map(function (x) { return x.it.wide ? "1.414fr" : "0.707fr"; }).join(" ");
+      rowItems.forEach(function (r) {
+        var it = r.it, t = viewBtn("ct" + (it.wide ? " wide" : ""), it, r.k, "");
+        var im = document.createElement("img"); im.src = it.img; im.alt = it.title; im.loading = "lazy";
+        var f = el("span", "tp"); f.appendChild(im); t.appendChild(f);
+        t.appendChild(el("span", "cap", "<b>" + esc(it.title) + "</b><i>" + esc(it.price || "") + "</i>"));
+        rowEl.appendChild(t);
+      });
+      grid.appendChild(rowEl);
+    }
     wrap.appendChild(grid); box.appendChild(wrap);
 
     var cd = el("div", "cd", '<button class="x" type="button" aria-label="Close">\u00d7</button><button class="pv" type="button" aria-label="Previous chart">\u2039</button><button class="nx" type="button" aria-label="Next chart">\u203a</button>' +
