@@ -47,7 +47,7 @@ window.WORKS = {
   },
 
   maps: {
-    title: "Maps", hero: 0,
+    title: "Maps", hero: 2,
     sale: { title: "The Chart Room", text: "Admiralty-style engraved charts of Irish waters, built from modern seabed and wreck data and finished the old way. Every chart is an A2 print, 420 \u00d7 594 mm, unframed. Pick one below to see the whole chart, then buy it.", price: "\u20ac55", unit: "each, A2 print", fine: "Secure payment by Stripe. Delivery in Ireland only." },
     intro: "The Chart Room: Admiralty-style engraved charts of Irish waters, built from modern seabed and wreck data and finished the old way. Sold as A2 prints.",
     layout: "charts",
