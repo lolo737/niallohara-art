@@ -67,3 +67,4 @@ html:not([data-version]) form.mail input,html:not([data-version]) form.mail sele
   html:not([data-version]) section.block{padding-top:3.5rem;padding-bottom:3.5rem}}
 html:not([data-version]) form.mail select,html:not([data-version]) form.mail textarea,html:not([data-version]) form.mail input:not([type=hidden]):not([type=checkbox]){border:1px solid rgba(23,23,23,.25);border-radius:0;background:#fbfaf8;font-family:"Instrument Sans",sans-serif}
 html:not([data-version]) form.mail input:not([type=hidden]):not([type=checkbox]):focus,html:not([data-version]) form.mail textarea:focus,html:not([data-version]) form.mail select:focus{outline:none;border-color:var(--red)}
+html:not([data-version]) footer.site .cta .big{font-family:var(--head);font-weight:600;letter-spacing:-.025em;line-height:1.05;font-size:clamp(1.8rem,3.6vw,2.8rem)}
