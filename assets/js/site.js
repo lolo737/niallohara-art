@@ -134,7 +134,7 @@
       frame.dataset.cap = [it.title, it.medium, it.year].filter(Boolean).join(" \u00b7 ");
       frame.tabIndex = 0; frame.setAttribute("role", "button"); frame.setAttribute("aria-label", "View larger: " + it.title);
       var go = onOpen || function () { openLb(frame); };
-      if (onOpen) frame.setAttribute("aria-label", "Read " + it.title + " (" + it.pages.length + " pages)");
+      if (onOpen) frame.setAttribute("aria-label", it.pages && it.pages.length ? "Read " + it.title + " (" + it.pages.length + " pages)" : "Open " + it.title);
       frame.addEventListener("click", go);
       frame.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     };
@@ -150,10 +150,19 @@
   }
   /* compact = uniform caption (title, one line of detail) so rows always line up.
      Notes, reader buttons and tags live on the full pages, not on the home page. */
+  var homeCV = null;
   function tile(it, compact, key) {
     var f = el("figure", "tile rv" + (compact ? " compact" : ""));
     if (it.tags) f.dataset.tags = it.tags.join("|");
-    var fr = mkFrame(it);
+    var onOpen = null;
+    if (compact && key === "comics" && it.pages && it.pages.length) onOpen = function () { openSeries(it); };
+    else if (compact && key === "maps") onOpen = function () { var arr = W.maps.items; if (!homeCV) homeCV = makeChartViewer(arr); homeCV(arr.indexOf(it)); };
+    else if (compact && key === "drawing") onOpen = function () {
+      var arr = W.drawing.items.filter(function (d) { return d.img; });
+      openList(arr.map(function (d) { return { src: d.img, alt: d.title, cap: [d.title, d.medium, d.year].filter(Boolean).join(" \u00b7 ") }; }), arr.indexOf(it));
+    };
+    var fr = mkFrame(it, "", onOpen);
+    if (onOpen) fr.dataset.series = "1";
     if (compact && it.warn) fr.appendChild(el("span", "tag", esc(it.warn)));
     f.appendChild(fr);
     if (compact) {
@@ -190,6 +199,34 @@
     }
     r.appendChild(tx2);
     return r;
+  }
+
+  /* ---------- whole-chart viewer (price, buy button, previous/next through every chart); shared by the Maps page and the home page ---------- */
+  function makeChartViewer(items) {
+    var cd = el("div", "cd", '<button class="x" type="button" aria-label="Close">\u00d7</button><button class="pv" type="button" aria-label="Previous chart">\u2039</button><button class="nx" type="button" aria-label="Next chart">\u203a</button>' +
+      '<div class="cd-in"><div class="cd-img"><img alt=""></div><div class="cd-txt"></div></div>');
+    cd.setAttribute("role", "dialog"); cd.setAttribute("aria-modal", "true"); cd.setAttribute("aria-label", "Chart");
+    document.body.appendChild(cd);
+    var ci = 0, back = null;
+    function showChart(k) {
+      ci = (k + items.length) % items.length; var it = items[ci];
+      var im = cd.querySelector(".cd-img img"); im.src = it.img; im.alt = it.title;
+      cd.querySelector(".cd-txt").innerHTML = '<span class="num">' + pad(ci + 1) + " / " + pad(items.length) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
+        esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : "") +
+        (it.buy ? '<div class="buy"><p class="price"><b>' + esc(it.price || "") + '</b><span>A2 print, 420 \u00d7 594 mm, unframed</span></p><a class="btn solid" href="' + esc(it.buy) + '" rel="noopener" target="_blank">Buy this print \u2192</a><p class="fine">Secure payment by Stripe. Delivery in Ireland only.</p></div>' : "");
+      cd.scrollTop = 0;
+    }
+    function openChart(k) { back = document.activeElement; showChart(k); cd.classList.add("on"); document.body.classList.add("noscroll"); cd.querySelector(".x").focus(); }
+    function closeChart() { cd.classList.remove("on"); document.body.classList.remove("noscroll"); if (back) back.focus(); }
+    cd.querySelector(".x").addEventListener("click", closeChart);
+    cd.querySelector(".pv").addEventListener("click", function () { showChart(ci - 1); });
+    cd.querySelector(".nx").addEventListener("click", function () { showChart(ci + 1); });
+    cd.addEventListener("click", function (e) { if (e.target === cd || e.target.classList.contains("cd-in") || e.target.classList.contains("cd-img")) closeChart(); });
+    document.addEventListener("keydown", function (e) {
+      if (!cd.classList.contains("on")) return;
+      if (e.key === "Escape") closeChart(); else if (e.key === "ArrowRight") showChart(ci + 1); else if (e.key === "ArrowLeft") showChart(ci - 1);
+    });
+    return openChart;
   }
 
   /* ---------- charts page: hero, sale blurb, tiled gallery, whole-chart view with buy ---------- */
@@ -233,29 +270,7 @@
     }
     wrap.appendChild(grid); box.appendChild(wrap);
 
-    var cd = el("div", "cd", '<button class="x" type="button" aria-label="Close">\u00d7</button><button class="pv" type="button" aria-label="Previous chart">\u2039</button><button class="nx" type="button" aria-label="Next chart">\u203a</button>' +
-      '<div class="cd-in"><div class="cd-img"><img alt=""></div><div class="cd-txt"></div></div>');
-    cd.setAttribute("role", "dialog"); cd.setAttribute("aria-modal", "true"); cd.setAttribute("aria-label", "Chart");
-    document.body.appendChild(cd);
-    var ci = 0, back = null;
-    function showChart(k) {
-      ci = (k + items.length) % items.length; var it = items[ci];
-      var im = cd.querySelector(".cd-img img"); im.src = it.img; im.alt = it.title;
-      cd.querySelector(".cd-txt").innerHTML = '<span class="num">' + pad(ci + 1) + " / " + pad(items.length) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
-        esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : "") +
-        (it.buy ? '<div class="buy"><p class="price"><b>' + esc(it.price || "") + '</b><span>A2 print, 420 \u00d7 594 mm, unframed</span></p><a class="btn solid" href="' + esc(it.buy) + '" rel="noopener" target="_blank">Buy this print \u2192</a><p class="fine">Secure payment by Stripe. Delivery in Ireland only.</p></div>' : "");
-      cd.scrollTop = 0;
-    }
-    function openChart(k) { back = document.activeElement; showChart(k); cd.classList.add("on"); document.body.classList.add("noscroll"); cd.querySelector(".x").focus(); }
-    function closeChart() { cd.classList.remove("on"); document.body.classList.remove("noscroll"); if (back) back.focus(); }
-    cd.querySelector(".x").addEventListener("click", closeChart);
-    cd.querySelector(".pv").addEventListener("click", function () { showChart(ci - 1); });
-    cd.querySelector(".nx").addEventListener("click", function () { showChart(ci + 1); });
-    cd.addEventListener("click", function (e) { if (e.target === cd || e.target.classList.contains("cd-in") || e.target.classList.contains("cd-img")) closeChart(); });
-    document.addEventListener("keydown", function (e) {
-      if (!cd.classList.contains("on")) return;
-      if (e.key === "Escape") closeChart(); else if (e.key === "ArrowRight") showChart(ci + 1); else if (e.key === "ArrowLeft") showChart(ci - 1);
-    });
+    var openChart = makeChartViewer(items);
   }
 
   /* ---------- galleries ---------- */
