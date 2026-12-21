@@ -429,5 +429,5 @@ main{animation:pagein .5s ease both}
   .cd-img img{max-height:none}
   .cd-txt{height:auto;overflow:visible;padding-top:1.5rem}
   .cd-txt .buy{margin-top:1.6rem}}
-.cd-txt h2{font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.12;height:3.36em;min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.cd-txt h2{font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.12;height:4.48em;min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
 @media(max-width:900px){.cd-txt h2{height:auto;display:block}}
