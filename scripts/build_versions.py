@@ -41,6 +41,7 @@ for v, cfg in VERSIONS.items():
         h = re.sub(r"<script>\(function\(\)\{try\{var t=localStorage.*?</script>\n?", "", h, flags=re.S)
         h = re.sub(r'<link rel="canonical"[^>]*>\n?', '<meta name="robots" content="noindex">\n', h)
         h = re.sub(r'<meta name="theme-color"[^>]*>', f'<meta name="theme-color" content="{cfg["color"]}">', h)
+        h = re.sub(r"<link rel=\"stylesheet\" href=\"assets/css/reference.css[^>]*>\n?", "", h)
         css = re.search(r'<link rel="stylesheet" href="assets/css/style\.css[^>]*>', h).group(0)
         sheets = cfg.get("css", [v.lower()])
         links = "".join(f'\n<link rel="stylesheet" href="assets/css/themes/{n}.css?v={ver}">' for n in sheets)
