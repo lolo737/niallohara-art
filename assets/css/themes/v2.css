@@ -55,3 +55,8 @@ html[data-version="v2"] h1,html[data-version="v2"] h2,html[data-version="v2"] .b
 html[data-version="v2"] h1{font-size:clamp(3rem,7.5vw,5.8rem);line-height:1}
 html[data-version="v2"] .brand{font-size:1.6rem}
 html[data-version="v2"] h2{font-size:clamp(2rem,4vw,2.9rem)}
+
+/* pirate counters: "1 of 7" in Pirata One */
+html[data-version="v2"] .lb p .lbn,html[data-version="v2"] .cd-txt .num{font-family:"Pirata One","IM Fell DW Pica",serif;font-weight:400;letter-spacing:.04em;text-transform:none}
+html[data-version="v2"] .lb p .lbn{font-size:2.1rem;color:#f0d9a0;text-shadow:0 2px 0 #3b2a14;margin-top:.5rem}
+html[data-version="v2"] .cd-txt .num{font-size:1.9rem;color:var(--red)}

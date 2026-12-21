@@ -408,3 +408,7 @@ main{animation:pagein .5s ease both}
 
 /* single-chart view (home page): no previous/next, no counter */
 .cd.single .pv,.cd.single .nx,.cd.single .num{display:none}
+
+/* "1 of 7" counters */
+.lb p .lbn{display:block;margin-top:.35rem;font-size:1.25rem;letter-spacing:.06em;color:#fff}
+.cd-txt .num{font-size:1.1rem;letter-spacing:.08em}

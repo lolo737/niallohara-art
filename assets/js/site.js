@@ -95,7 +95,7 @@
     cur = (i + list.length) % list.length;
     var f = list[cur], im = lb.querySelector("img");
     im.src = f.src; im.alt = f.alt || "";
-    lb.querySelector("p").textContent = f.cap + (list.length > 1 ? "   (" + (cur + 1) + " / " + list.length + ")" : "");
+    lb.querySelector("p").innerHTML = esc(f.cap) + (list.length > 1 ? '<span class="lbn">' + (cur + 1) + " of " + list.length + "</span>" : "");
     lb.querySelector(".pv").style.display = lb.querySelector(".nx").style.display = list.length > 1 ? "" : "none";
   }
   function openList(l, i) { lastFocus = document.activeElement; list = l; lb.classList.add("on"); document.body.classList.add("noscroll"); show(i || 0); lb.querySelector(".x").focus(); }
@@ -112,7 +112,7 @@
     if (e.key === "Escape") closeLb(); else if (e.key === "ArrowRight") show(cur + 1); else if (e.key === "ArrowLeft") show(cur - 1);
   });
   function openSeries(it) {
-    openList(it.pages.map(function (p, i) { return { src: p, alt: it.title + ", page " + (i + 1), cap: it.title + " \u00b7 page " + (i + 1) }; }), 0);
+    openList(it.pages.map(function (p, i) { return { src: p, alt: it.title + ", page " + (i + 1), cap: it.title }; }), 0);
   }
   function readerBtn(it) {
     if (!it.pages || !it.pages.length) return null;
@@ -213,7 +213,7 @@
     function showChart(k) {
       ci = (k + items.length) % items.length; var it = items[ci];
       var im = cd.querySelector(".cd-img img"); im.src = it.img; im.alt = it.title;
-      cd.querySelector(".cd-txt").innerHTML = '<span class="num"' + (items.length < 2 ? " hidden" : "") + '>' + pad(ci + 1) + " / " + pad(items.length) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
+      cd.querySelector(".cd-txt").innerHTML = '<span class="num"' + (items.length < 2 ? " hidden" : "") + '>' + (ci + 1) + " of " + items.length + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
         esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : "") +
         (it.buy ? '<div class="buy"><p class="price"><b>' + esc(it.price || "") + '</b><span>A2 print, 420 \u00d7 594 mm, unframed</span></p><a class="btn solid" href="' + esc(it.buy) + '" rel="noopener" target="_blank">Buy this print \u2192</a><p class="fine">Secure payment by Stripe. Delivery in Ireland only.</p></div>' : "");
       cd.scrollTop = 0;
