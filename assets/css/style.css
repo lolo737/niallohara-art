@@ -431,3 +431,10 @@ main{animation:pagein .5s ease both}
   .cd-txt .buy{margin-top:1.6rem}}
 .cd-txt h2{font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.12;height:4.48em;min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
 @media(max-width:900px){.cd-txt h2{height:auto;display:block}}
+.cd-txt h2{margin-bottom:1.6rem}
+@media(max-width:900px){.cd-txt h2{margin-bottom:.6rem}}
+.cd-txt > *{flex-shrink:0}
+.cd-txt{padding-top:clamp(2.5rem,9vh,4.5rem);padding-bottom:1.6rem}
+@media(max-width:900px){.cd-txt{padding-top:1.5rem;padding-bottom:2rem}}
+.cd-txt .m + p{min-height:6.6em}
+.cd-txt .buy{margin-top:auto}

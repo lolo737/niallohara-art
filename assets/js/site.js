@@ -47,7 +47,7 @@
     hdr.innerHTML = '<div class="wrap"><a class="brand" href="index.html">Niall <span>O\u2019</span>Hara</a>' +
       '<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>' +
       '<nav class="main" id="nav" aria-label="Main">' +
-      pages.filter(function (p) { return !(p[0] === "maps.html" && (here === "index.html" || here === "")); }).map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + p[1] + "</a>"; }).join("") +
+      pages.filter(function (p) { return p[0] !== "maps.html"; }).map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + p[1] + "</a>"; }).join("") +
       '<button id="themeBtn" class="theme" type="button"></button></nav></div>';
     document.getElementById("burger").addEventListener("click", function () {
       var n = document.getElementById("nav"), open = n.classList.toggle("open");
