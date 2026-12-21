@@ -405,3 +405,6 @@ main{animation:pagein .5s ease both}
 .cd .x::after,.lb .x::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .cd .x:hover,.lb .x:hover{background:var(--red)}
 .cd .pv,.cd .nx{background:#14213d;border:2px solid #fff;border-radius:50%;width:2.9rem;height:2.9rem;font-size:1.8rem;line-height:1;padding:0 0 .2rem;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+
+/* single-chart view (home page): no previous/next, no counter */
+.cd.single .pv,.cd.single .nx,.cd.single .num{display:none}

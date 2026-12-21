@@ -150,13 +150,13 @@
   }
   /* compact = uniform caption (title, one line of detail) so rows always line up.
      Notes, reader buttons and tags live on the full pages, not on the home page. */
-  var homeCV = null;
+  var homeCV = {};
   function tile(it, compact, key) {
     var f = el("figure", "tile rv" + (compact ? " compact" : ""));
     if (it.tags) f.dataset.tags = it.tags.join("|");
     var onOpen = null;
     if (compact && key === "comics" && it.pages && it.pages.length) onOpen = function () { openSeries(it); };
-    else if (compact && key === "maps") onOpen = function () { var arr = W.maps.items; if (!homeCV) homeCV = makeChartViewer(arr); homeCV(arr.indexOf(it)); };
+    else if (compact && key === "maps") onOpen = function () { /* home page: just this one chart, no flicking through the series */ homeCV[it.title] = homeCV[it.title] || makeChartViewer([it]); homeCV[it.title](0); };
     else if (compact && key === "drawing") onOpen = function () {
       var arr = W.drawing.items.filter(function (d) { return d.img; });
       openList(arr.map(function (d) { return { src: d.img, alt: d.title, cap: [d.title, d.medium, d.year].filter(Boolean).join(" \u00b7 ") }; }), arr.indexOf(it));
@@ -202,16 +202,18 @@
   }
 
   /* ---------- whole-chart viewer (price, buy button, previous/next through every chart); shared by the Maps page and the home page ---------- */
-  function makeChartViewer(items) {
+  function makeChartViewer(items, single) {
     var cd = el("div", "cd", '<button class="x" type="button" aria-label="Close">\u00d7</button><button class="pv" type="button" aria-label="Previous chart">\u2039</button><button class="nx" type="button" aria-label="Next chart">\u203a</button>' +
       '<div class="cd-in"><div class="cd-img"><img alt=""></div><div class="cd-txt"></div></div>');
+    if (single || items.length < 2) cd.classList.add("single");
     cd.setAttribute("role", "dialog"); cd.setAttribute("aria-modal", "true"); cd.setAttribute("aria-label", "Chart");
     document.body.appendChild(cd);
     var ci = 0, back = null;
+    if (items.length < 2) { cd.querySelector(".pv").hidden = true; cd.querySelector(".nx").hidden = true; }
     function showChart(k) {
       ci = (k + items.length) % items.length; var it = items[ci];
       var im = cd.querySelector(".cd-img img"); im.src = it.img; im.alt = it.title;
-      cd.querySelector(".cd-txt").innerHTML = '<span class="num">' + pad(ci + 1) + " / " + pad(items.length) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
+      cd.querySelector(".cd-txt").innerHTML = '<span class="num"' + (items.length < 2 ? " hidden" : "") + '>' + pad(ci + 1) + " / " + pad(items.length) + "</span><h2>" + esc(it.title) + '</h2><p class="m">' +
         esc([it.medium, it.year].filter(Boolean).join(" \u00b7 ")) + "</p>" + (it.note ? "<p>" + esc(it.note) + "</p>" : "") +
         (it.buy ? '<div class="buy"><p class="price"><b>' + esc(it.price || "") + '</b><span>A2 print, 420 \u00d7 594 mm, unframed</span></p><a class="btn solid" href="' + esc(it.buy) + '" rel="noopener" target="_blank">Buy this print \u2192</a><p class="fine">Secure payment by Stripe. Delivery in Ireland only.</p></div>' : "");
       cd.scrollTop = 0;
