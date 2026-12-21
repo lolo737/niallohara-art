@@ -358,7 +358,7 @@
 
   /* ---------- timeline ---------- */
   var tl = document.querySelector("[data-timeline]");
-  if (tl) tl.innerHTML = W.timeline.map(function (t) { return '<li class="rv"><span class="y">' + esc(t.y) + "</span><span>" + esc(t.t) + "</span></li>"; }).join("");
+  if (tl) tl.innerHTML = W.timeline.map(function (t) { return '<li class="rv"><span class="y">' + esc(t.y) + "</span><span>" + esc(t.t).replace("The Chart Room", '<a href="https://chart-room-ireland.netlify.app/" rel="noopener">The Chart Room</a>') + "</span></li>"; }).join("");
 
   /* ---------- compass (hero): the artist's own compass drawing ---------- */
   var rs = document.querySelector("[data-rose]");
