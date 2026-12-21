@@ -16,7 +16,6 @@ window.SITE = {
   version: "0.2",
   instagram: "https://www.instagram.com/fstoptours/",
   imdb: "https://www.imdb.com/name/nm2840689",
-  linkedin: "https://www.linkedin.com/in/niallx",
   cv: "" // Leave "" to use the built-in printable CV (cv.html). Or set e.g. "assets/Niall_OHara_CV.pdf" to link your own PDF.
 };
 
