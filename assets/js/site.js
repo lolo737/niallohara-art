@@ -156,7 +156,7 @@
     if (it.tags) f.dataset.tags = it.tags.join("|");
     var onOpen = null;
     if (compact && key === "comics" && it.pages && it.pages.length) onOpen = function () { openSeries(it); };
-    else if (compact && key === "maps") onOpen = function () { /* home page: just this one chart, no flicking through the series */ homeCV[it.title] = homeCV[it.title] || makeChartViewer([it]); homeCV[it.title](0); };
+    else if (compact && key === "maps") onOpen = function () { var arr = W.maps.items; if (!homeCV.all) homeCV.all = makeChartViewer(arr); homeCV.all(arr.indexOf(it)); };
     else if (compact && key === "drawing") onOpen = function () {
       var arr = W.drawing.items.filter(function (d) { return d.img; });
       openList(arr.map(function (d) { return { src: d.img, alt: d.title, cap: [d.title, d.medium, d.year].filter(Boolean).join(" \u00b7 ") }; }), arr.indexOf(it));
@@ -205,7 +205,7 @@
   function makeChartViewer(items, single) {
     var cd = el("div", "cd", '<button class="x" type="button" aria-label="Close">\u00d7</button><button class="pv" type="button" aria-label="Previous chart">\u2039</button><button class="nx" type="button" aria-label="Next chart">\u203a</button>' +
       '<div class="cd-in"><div class="cd-img"><img alt=""></div><div class="cd-txt"></div></div>');
-    if (single || items.length < 2) cd.classList.add("single");
+    if (single) cd.classList.add("single");
     cd.setAttribute("role", "dialog"); cd.setAttribute("aria-modal", "true"); cd.setAttribute("aria-label", "Chart");
     document.body.appendChild(cd);
     var ci = 0, back = null;
