@@ -19,5 +19,6 @@ jobs:
         run: |
           git config user.name "instagram-sync"
           git config user.email "actions@users.noreply.github.com"
+                    mkdir -p images/insta
           git add -A data/insta.js images/insta
           git diff --cached --quiet || git commit -m "Sync Instagram" && git push
